@@ -1,0 +1,4342 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GULAG · Investor Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0D0D12;
+  --bg-2: #14141B;
+  --bg-3: #191921;
+  --ink: #F5F1EB;
+  --ink-mute: #C4BCAF;
+  --ink-dim: #6B655E;
+  --ink-faint: #3F3B36;
+  --forge: #FF6A00;
+  --forge-deep: #C1121F;
+  --ember: #E8501C;
+  --bronze: #5C4A3A;
+  --silver: #8B7D6B;
+  --gold: #FFC300;
+  --plat: #B8C4D6;
+  --diamond: #7DD0E0;
+  --onyx: #FF5E1F;
+  --rule: #2A2724;
+  --rule-2: #1B1916;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-feature-settings: "ss01", "ss02";
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+body {
+  scroll-snap-type: y proximity;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.slide {
+  scroll-snap-align: start;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 72px 96px;
+  border-bottom: 1px solid var(--rule);
+  overflow: hidden;
+}
+
+.slide-head {
+  position: absolute;
+  top: 36px;
+  left: 96px;
+  right: 96px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  z-index: 5;
+}
+
+.brand-stamp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.brand-stamp::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  background: url("assets/logos/gulag-mark.png") center/contain no-repeat;
+  display: inline-block;
+}
+
+.slide-foot {
+  position: absolute;
+  bottom: 36px;
+  left: 96px;
+  right: 96px;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  z-index: 5;
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--forge);
+  margin-bottom: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background: var(--forge);
+}
+
+.h1 {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  color: var(--ink);
+}
+
+/* DISPLAY-ONLY italic — only used in large titles (44px+) where it's readable */
+.em-display {
+  font-style: italic;
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+  color: var(--forge);
+  letter-spacing: -0.015em;
+}
+
+/* Body emphasis — readable bold not italic serif */
+.e {
+  color: var(--forge);
+  font-weight: 600;
+}
+
+.e-light {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ============== SLIDE 1: HOOK ============== */
+.s1 {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 110%, rgba(255,106,0,0.28), transparent 60%),
+    radial-gradient(ellipse 90% 70% at 50% -10%, rgba(255,106,0,0.05), transparent 60%),
+    var(--bg);
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.s1-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--rule-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule-2) 1px, transparent 1px);
+  background-size: 96px 96px;
+  opacity: 0.6;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+.s1-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1400px;
+}
+
+.s1-mark {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--forge);
+  margin-bottom: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.s1-mark::before, .s1-mark::after {
+  content: "";
+  width: 48px;
+  height: 1px;
+  background: var(--forge);
+}
+
+.s1-title {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 800;
+  font-size: clamp(140px, 18vw, 280px);
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  color: var(--ink);
+  margin-bottom: 64px;
+}
+
+.s1-sub {
+  max-width: 920px;
+  margin: 0 auto;
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 500;
+  font-size: clamp(26px, 2.4vw, 38px);
+  line-height: 1.3;
+  color: var(--ink);
+  letter-spacing: -0.025em;
+  margin-bottom: 80px;
+}
+
+.s1-sub .em-display {
+  display: block;
+  margin-top: 12px;
+  font-size: 1.1em;
+}
+
+.s1-tags {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.s1-tags .dot {
+  width: 4px;
+  height: 4px;
+  background: var(--forge);
+  border-radius: 50%;
+  align-self: center;
+}
+
+/* ============== SLIDE 2: TEAM ============== */
+.s2 { justify-content: center; }
+
+.s2-title {
+  font-size: clamp(80px, 9.6vw, 144px);
+  margin-bottom: 80px;
+}
+
+.s2-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+
+.s2-card {
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 36px 32px 32px;
+  position: relative;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+}
+
+.s2-portrait {
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--bg-2);
+  border: 1px solid var(--rule);
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.s2-portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(45deg, transparent 0, transparent 10px, rgba(255,106,0,0.04) 10px, rgba(255,106,0,0.04) 11px);
+}
+
+.s2-portrait::after {
+  content: "—";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Satoshi', sans-serif;
+  font-size: 32px;
+  color: var(--ink-dim);
+}
+
+.s2-card-num {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--ink-dim);
+}
+
+.s2-card-name {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.s2-card-role {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--forge);
+}
+
+/* ============== SLIDE 3: PROBLEM — NEW EXTRACTION FLOW ============== */
+.s3 {
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 60% 50% at 100% 100%, rgba(255,106,0,0.08), transparent 60%),
+    var(--bg);
+}
+
+.s3-title {
+  font-size: clamp(56px, 6.4vw, 96px);
+  max-width: 1500px;
+  margin-bottom: 64px;
+}
+
+.s3-body {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.s3-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.s3-bullet {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.s3-bullet-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--forge);
+  padding-top: 8px;
+  font-weight: 500;
+}
+
+.s3-bullet-text {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+  font-weight: 400;
+}
+
+/* SLIDE 3 GRAPHIC: stacked extraction bar — proportional segments */
+.s3-graphic {
+  position: relative;
+  padding: 24px 0;
+}
+
+.s3-g-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.s3-g-label .right { color: var(--forge); }
+
+.s3-stack-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+
+.s3-stack-amt {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.s3-stack-amt small {
+  display: inline-block;
+  margin-left: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  font-weight: 400;
+  vertical-align: middle;
+}
+
+.s3-stack-amt.out {
+  color: var(--forge);
+  font-size: 22px;
+}
+
+.s3-stacked-bar {
+  display: flex;
+  height: 68px;
+  gap: 2px;
+  margin-bottom: 14px;
+}
+
+.s3-seg {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 4px;
+  background: var(--forge);
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* darker segments deeper into extraction */
+.s3-seg:nth-child(1) { background: rgba(255,106,0,0.95); }
+.s3-seg:nth-child(2) { background: rgba(255,106,0,0.78); }
+.s3-seg:nth-child(3) { background: rgba(255,106,0,0.62); }
+.s3-seg:nth-child(4) { background: rgba(255,106,0,0.46); }
+.s3-seg:nth-child(5) { background: rgba(255,106,0,0.30); }
+.s3-seg.retained {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.s3-seg-pct {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.015em;
+  color: var(--bg);
+  line-height: 1;
+  text-align: center;
+  padding: 0 4px;
+}
+
+.s3-seg.retained .s3-seg-pct {
+  color: var(--bg);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.s3-seg-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(13,13,18,0.7);
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.s3-seg.retained .s3-seg-label {
+  color: rgba(13,13,18,0.6);
+  font-weight: 600;
+}
+
+.s3-bar-axis {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.s3-bar-axis .accent { color: var(--forge); }
+
+/* venue context cards — three specific manifestations of the universal extraction */
+.s3-venues {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+
+.s3-venue {
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.s3-venue-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.s3-venue-name {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.s3-venue-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--forge);
+}
+
+.s3-venue-mech {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-mute);
+}
+
+.s3-venue-out {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed var(--rule);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--forge);
+  font-weight: 600;
+}
+
+.s3-stack-foot {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+}
+
+.s3-stack-foot-title {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.s3-stack-foot-title .accent { color: var(--forge); }
+
+.s3-stack-foot-detail {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-mute);
+}
+
+/* ============== SLIDE 4: MARKET — TWO-ZONE TAM ============== */
+.s4 { justify-content: center; }
+
+.s4-title {
+  font-size: clamp(64px, 7vw, 112px);
+  margin-bottom: 48px;
+}
+
+.s4-body {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.s4-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.s4-bullet {
+  padding-left: 22px;
+  border-left: 2px solid var(--forge);
+}
+
+.s4-bullet-text {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+
+/* NEW SLIDE 4 GRAPHIC: TAM ladder — audience expands as each feed is added */
+.s4-tam {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.s4-tam-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.s4-tam-label .accent { color: var(--forge); }
+
+.s4-tier {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.s4-tier-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.s4-tier-name {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.s4-tier.uncapped .s4-tier-name { color: var(--forge); font-weight: 700; }
+
+.s4-tier-size {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  text-align: right;
+  line-height: 1.5;
+}
+
+.s4-tier-size strong {
+  display: block;
+  color: var(--forge);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+}
+
+.s4-tier.uncapped .s4-tier-size strong { color: var(--forge); }
+
+.s4-tier-bar-track {
+  position: relative;
+  height: 14px;
+  background: var(--bg-3);
+  border: 1px solid var(--rule);
+}
+
+.s4-tier-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  background: var(--forge);
+  opacity: 0.85;
+}
+
+/* graduated brightness — each tier at full forge but slightly varying */
+.s4-tier:nth-child(2) .s4-tier-bar { opacity: 0.7; }
+.s4-tier:nth-child(3) .s4-tier-bar { opacity: 0.78; }
+.s4-tier:nth-child(4) .s4-tier-bar { opacity: 0.85; }
+.s4-tier:nth-child(5) .s4-tier-bar { opacity: 0.92; }
+
+.s4-tier.uncapped .s4-tier-bar {
+  opacity: 1;
+  background: linear-gradient(to right, var(--forge) 0%, var(--forge) 80%, rgba(255,106,0,0.4) 100%);
+  width: 100% !important;
+}
+
+.s4-tier.uncapped .s4-tier-bar-track::after {
+  content: "→";
+  position: absolute;
+  right: -26px;
+  top: -3px;
+  color: var(--forge);
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.s4-tam-foot {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-mute);
+}
+
+.s4-tam-foot .e { color: var(--ink); font-weight: 600; }
+.s4-tam-foot .accent { color: var(--forge); font-weight: 600; }
+
+/* ============== SLIDE 5: MECHANISM — TEXT-DOMINANT W/ HELPER VISUAL ============== */
+.s5 {
+  justify-content: center;
+  background:
+    radial-gradient(circle at 90% 20%, rgba(255,106,0,0.04), transparent 50%),
+    var(--bg);
+}
+
+.s5-title {
+  font-size: clamp(56px, 6.4vw, 104px);
+  max-width: 1500px;
+  margin-bottom: 24px;
+}
+
+.s5-sub {
+  max-width: 1100px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--ink-mute);
+  letter-spacing: -0.005em;
+  margin-bottom: 56px;
+}
+
+.s5-sub .e-light { color: var(--ink); font-weight: 600; }
+
+.s5-body {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+/* big readable bullets in 2x2 grid */
+.s5-bullets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+
+.s5-bullet {
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 180px;
+}
+
+.s5-bullet-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--forge);
+  font-weight: 500;
+}
+
+.s5-bullet-text {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+
+/* helper visual: live price feed ticker — amplifies "live price feeds" specifically */
+.s5-feed {
+  border: 1px solid var(--rule);
+  background: var(--bg-2);
+  padding: 24px 26px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.s5-feed-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.s5-feed-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--forge);
+  font-weight: 600;
+}
+
+.s5-feed-tag .dot {
+  width: 7px;
+  height: 7px;
+  background: var(--forge);
+  border-radius: 50%;
+  animation: s5-pulse 1.6s infinite ease-in-out;
+}
+
+@keyframes s5-pulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(255,106,0,0.6);
+  }
+  50% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 5px rgba(255,106,0,0);
+  }
+}
+
+.s5-feed-time {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--ink-dim);
+}
+
+.s5-feed-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.s5-feed-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "asset delta"
+    "price delta"
+    "spark spark";
+  gap: 2px 8px;
+  align-items: baseline;
+}
+
+.s5-feed-asset {
+  grid-area: asset;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.s5-feed-price {
+  grid-area: price;
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.s5-feed-delta {
+  grid-area: delta;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  align-self: end;
+  padding-bottom: 2px;
+}
+
+.s5-feed-delta.pos { color: var(--forge); }
+.s5-feed-delta.neg { color: var(--ink-mute); }
+
+.s5-feed-spark {
+  grid-area: spark;
+  width: 100%;
+  height: 22px;
+  margin-top: 8px;
+}
+
+.s5-feed-foot {
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-mute);
+}
+
+.s5-feed-foot .e {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ============== SLIDE 6: INSIDE ============== */
+.s6 { justify-content: center; }
+
+.s6-title {
+  font-size: clamp(96px, 11vw, 176px);
+  margin-bottom: 64px;
+}
+
+.s6-flow {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.s6-steps {
+  display: flex;
+  flex-direction: column;
+}
+
+.s6-step {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 24px;
+  padding: 24px 0;
+  border-top: 1px solid var(--rule);
+}
+
+.s6-step:last-child { border-bottom: 1px solid var(--rule); }
+
+.s6-step-num {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 52px;
+  color: var(--forge);
+  line-height: 0.9;
+  font-weight: 400;
+}
+
+.s6-step-body { padding-top: 8px; }
+
+.s6-step-title {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.s6-step-detail {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-mute);
+}
+
+.s6-match {
+  border: 1px solid var(--rule);
+  background: var(--bg-2);
+  padding: 28px;
+  position: sticky;
+  top: 80px;
+}
+
+.s6-match-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.s6-match-asset { color: var(--forge); font-weight: 600; }
+.s6-match-timer { color: var(--ink-mute); }
+
+.s6-match-chart {
+  width: 100%;
+  height: 200px;
+  margin-bottom: 20px;
+}
+
+.s6-match-players {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.s6-match-row {
+  display: grid;
+  grid-template-columns: 28px 1fr 70px;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--bg-3);
+  border: 1px solid var(--rule);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+}
+
+.s6-match-row.top {
+  border-color: var(--forge);
+  background: rgba(255,106,0,0.06);
+}
+
+.s6-match-rank {
+  color: var(--ink-dim);
+  letter-spacing: 0.1em;
+}
+
+.s6-match-row.top .s6-match-rank { color: var(--forge); }
+
+.s6-match-name {
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.s6-match-pnl {
+  text-align: right;
+  color: var(--forge);
+  font-weight: 600;
+}
+
+.s6-match-pnl.neg { color: var(--ink-dim); }
+
+/* ============== SLIDE 7: EXPANSION SURFACE — LIGHT HUB ============== */
+.s7 {
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 50%, rgba(255,106,0,0.04), transparent 70%),
+    var(--bg);
+}
+
+.s7-title {
+  font-size: clamp(72px, 8.5vw, 144px);
+  margin-bottom: 32px;
+  max-width: 1500px;
+}
+
+.s7-sub {
+  max-width: 1000px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.55;
+  color: var(--ink-mute);
+  letter-spacing: -0.005em;
+  margin-bottom: 48px;
+}
+
+.s7-sub .e-light { color: var(--ink); font-weight: 600; }
+
+.s7-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+.s7-hub {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.4 / 1;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.s7-hub svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* anchored bullet row — 3 columns below hub */
+.s7-panel {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+
+.s7-bullet {
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.s7-bullet-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: var(--forge);
+  font-weight: 500;
+}
+
+.s7-bullet-text {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  letter-spacing: -0.005em;
+}
+
+.s7-bullet-text .e-light { color: var(--forge); font-weight: 600; }
+
+/* ============== SLIDE 8: REVENUE MODEL — SCALING CURVE ============== */
+.s8 {
+  justify-content: center;
+  background:
+    linear-gradient(135deg, var(--bg) 0%, var(--bg-2) 100%);
+}
+
+.s8-title {
+  font-size: clamp(64px, 7vw, 112px);
+  margin-bottom: 48px;
+}
+
+.s8-body {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.s8-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.s8-bullet {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 20px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: start;
+}
+
+.s8-bullet-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--forge);
+  padding-top: 8px;
+  font-weight: 500;
+}
+
+.s8-bullet-title {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.s8-bullet-detail {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-mute);
+}
+
+/* SLIDE 8: compound revenue chart — amplifies "linear scaling" by showing layers stack over time */
+.s8-chart-wrap {
+  position: relative;
+}
+
+.s8-chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 28px;
+}
+
+.s8-chart-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.s8-chart-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--forge);
+  font-weight: 500;
+}
+
+.s8-chart-svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.35 / 1;
+}
+
+.s8-chart-legend {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.s8-legend-item {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 12px;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+.s8-legend-swatch {
+  width: 16px;
+  height: 8px;
+  background: var(--forge);
+}
+
+.s8-legend-item .name {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.s8-legend-item.core .s8-legend-swatch { background: var(--forge); opacity: 1; }
+.s8-legend-item.s8-l2 .s8-legend-swatch { background: var(--ink); opacity: 0.85; }
+.s8-legend-item.s8-l3 .s8-legend-swatch { background: var(--ink-mute); opacity: 0.7; }
+.s8-legend-item.s8-l4 .s8-legend-swatch {
+  background: transparent;
+  border-top: 1px dashed var(--silver);
+  border-bottom: 1px dashed var(--silver);
+  height: 6px;
+}
+
+/* ============== SLIDE 9: GAME MODES ============== */
+.s9 { justify-content: center; }
+
+.s9-title {
+  font-size: clamp(96px, 11vw, 168px);
+  margin-bottom: 80px;
+}
+
+.s9-modes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--rule);
+}
+
+.s9-mode {
+  padding: 36px 32px;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--bg);
+  transition: background 0.3s;
+}
+
+.s9-mode:hover { background: var(--bg-2); }
+.s9-mode:last-child { border-right: none; }
+
+.s9-mode-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--forge);
+}
+
+.s9-mode-name {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.s9-mode-detail {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-mute);
+}
+
+.s9-mode-viz {
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.s9-mode-viz svg {
+  width: 100%;
+  height: 100%;
+  max-width: 180px;
+}
+
+.s9-mode-viz .pri { fill: var(--forge); }
+.s9-mode-viz .sec { fill: var(--ink-faint); }
+.s9-mode-viz .stk { stroke: var(--forge); fill: none; stroke-width: 1.2; }
+.s9-mode-viz .stk2 { stroke: var(--ink-faint); fill: none; stroke-width: 1.2; }
+
+/* ============== SLIDE 10: USER GAMIFICATION ============== */
+.s10 {
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(255,106,0,0.12), transparent 60%),
+    var(--bg);
+}
+
+.s10-title {
+  font-size: clamp(76px, 9vw, 144px);
+  margin-bottom: 56px;
+}
+
+.s10-body {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.s10-ladder-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.s10-ladder {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  align-items: end;
+  height: 300px;
+  padding-top: 40px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.s10-rung {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.s10-rung-bar {
+  width: 100%;
+  position: relative;
+  border-radius: 2px 2px 0 0;
+}
+
+.s10-rung[data-tier="1"] .s10-rung-bar { height: 14%; background: linear-gradient(to top, var(--bronze), #6F5944); }
+.s10-rung[data-tier="2"] .s10-rung-bar { height: 26%; background: linear-gradient(to top, var(--silver), #A89A87); }
+.s10-rung[data-tier="3"] .s10-rung-bar { height: 42%; background: linear-gradient(to top, var(--gold), #D9BC6E); }
+.s10-rung[data-tier="4"] .s10-rung-bar { height: 60%; background: linear-gradient(to top, var(--plat), #CFDAEA); }
+.s10-rung[data-tier="5"] .s10-rung-bar { height: 78%; background: linear-gradient(to top, var(--diamond), #93DDEC); }
+.s10-rung[data-tier="6"] .s10-rung-bar {
+  height: 100%;
+  background: linear-gradient(to top, var(--forge-deep), var(--forge));
+  box-shadow: 0 0 32px rgba(255,106,0,0.4);
+}
+
+.s10-rung-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(255,255,255,0.2);
+}
+
+.s10-rung-label {
+  position: absolute;
+  top: -32px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  color: var(--ink-mute);
+}
+
+.s10-rung[data-tier="6"] .s10-rung-label {
+  color: var(--forge);
+}
+
+.s10-rung-tier {
+  position: absolute;
+  bottom: -28px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.s10-bullets {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.s10-bullet {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-mute);
+  padding-left: 18px;
+  border-left: 1px solid var(--forge);
+}
+
+.s10-bullet .e-light { color: var(--ink); font-weight: 600; }
+
+.s10-profile {
+  border: 1px solid var(--rule);
+  background: var(--bg-2);
+  padding: 28px;
+}
+
+.s10-profile-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 24px;
+}
+
+.s10-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.s10-profile-avatar {
+  width: 52px;
+  height: 52px;
+  background: var(--bg-3);
+  border: 1px solid var(--forge);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  color: var(--forge);
+  font-size: 18px;
+  letter-spacing: -0.02em;
+}
+
+.s10-profile-handle {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.s10-profile-tier {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--forge);
+  margin-top: 4px;
+}
+
+.s10-profile-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.s10-stat {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.s10-stat-val {
+  display: block;
+  margin-top: 8px;
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+
+.s10-stat-val.pos { color: var(--forge); }
+
+.s10-profile-history-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 10px;
+}
+
+.s10-profile-history {
+  display: flex;
+  gap: 3px;
+  height: 32px;
+}
+
+.s10-history-bar {
+  flex: 1;
+  background: var(--rule);
+  border-radius: 1px;
+}
+
+.s10-history-bar.win { background: var(--forge); }
+.s10-history-bar.win.dim { background: var(--forge-deep); opacity: 0.6; }
+
+.s10-profile-verified {
+  margin-top: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--forge);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.s10-profile-verified::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--forge);
+  border-radius: 50%;
+}
+
+/* ============== SLIDE 11: CLOSE ============== */
+.s11 {
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 100% 100% at 50% 50%, rgba(255,106,0,0.14), transparent 50%),
+    var(--bg);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.s11-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--rule-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule-2) 1px, transparent 1px);
+  background-size: 140px 140px;
+  opacity: 0.4;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+}
+
+.s11-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.s11-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--forge);
+  margin-bottom: 48px;
+}
+
+.s11-title {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 800;
+  font-size: clamp(96px, 11vw, 184px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  margin-bottom: 56px;
+}
+
+.s11-body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: clamp(22px, 1.8vw, 28px);
+  line-height: 1.5;
+  color: var(--ink-mute);
+  max-width: 1100px;
+  letter-spacing: -0.005em;
+  margin: 0 auto 56px;
+}
+
+.s11-body .strong {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.s11-coda {
+  padding: 28px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  max-width: 1000px;
+  margin: 0 auto 36px;
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: clamp(24px, 2.2vw, 36px);
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.s11-coda .em-display { color: var(--forge); }
+
+.s11-contact {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--forge);
+}
+
+/* ============== NAV ============== */
+.nav {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--rule);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  padding: 0;
+  display: block;
+}
+
+.nav-dot:hover { background: var(--ink-mute); }
+.nav-dot.active {
+  background: var(--forge);
+  width: 6px;
+  height: 18px;
+}
+
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--forge);
+  z-index: 100;
+  transition: width 0.2s ease;
+  width: 0;
+}
+
+@media (max-width: 1200px) {
+  .slide { padding: 64px 56px; }
+  .slide-head, .slide-foot { left: 56px; right: 56px; }
+}
+</style>
+<script src="chrome-extension://idnnbdplmphpflfnlkomgpfbpcgelopg/inpage.js" id="xverse-wallet-provider" data-is-priority="true"></script><script src="chrome-extension://idnnbdplmphpflfnlkomgpfbpcgelopg/inpage.js" id="xverse-wallet-provider" data-is-priority="true"></script><script src="chrome-extension://idnnbdplmphpflfnlkomgpfbpcgelopg/inpage.js" id="xverse-wallet-provider" data-is-priority="true"></script></head>
+<body class="">
+<div class="progress-bar" id="progress" style="width: 15.2892%;"></div>
+<nav class="nav" id="nav"><button class="nav-dot" aria-label="Go to slide 1"></button><button class="nav-dot" aria-label="Go to slide 2"></button><button class="nav-dot active" aria-label="Go to slide 3"></button><button class="nav-dot" aria-label="Go to slide 4"></button><button class="nav-dot" aria-label="Go to slide 5"></button><button class="nav-dot" aria-label="Go to slide 6"></button><button class="nav-dot" aria-label="Go to slide 7"></button><button class="nav-dot" aria-label="Go to slide 8"></button><button class="nav-dot" aria-label="Go to slide 9"></button><button class="nav-dot" aria-label="Go to slide 10"></button><button class="nav-dot" aria-label="Go to slide 11"></button><button class="nav-dot" aria-label="Go to slide 12"></button><button class="nav-dot" aria-label="Go to slide 13"></button><button class="nav-dot" aria-label="Go to slide 14"></button><button class="nav-dot" aria-label="Go to slide 1"></button><button class="nav-dot" aria-label="Go to slide 2"></button><button class="nav-dot" aria-label="Go to slide 3"></button><button class="nav-dot" aria-label="Go to slide 4"></button><button class="nav-dot" aria-label="Go to slide 5"></button><button class="nav-dot" aria-label="Go to slide 6"></button><button class="nav-dot" aria-label="Go to slide 7"></button><button class="nav-dot" aria-label="Go to slide 8"></button><button class="nav-dot" aria-label="Go to slide 9"></button><button class="nav-dot" aria-label="Go to slide 10"></button><button class="nav-dot" aria-label="Go to slide 11"></button><button class="nav-dot" aria-label="Go to slide 12"></button><button class="nav-dot" aria-label="Go to slide 13"></button><button class="nav-dot" aria-label="Go to slide 14"></button><button class="nav-dot" aria-label="Go to slide 1"></button><button class="nav-dot" aria-label="Go to slide 2"></button><button class="nav-dot" aria-label="Go to slide 3"></button><button class="nav-dot" aria-label="Go to slide 4"></button><button class="nav-dot" aria-label="Go to slide 5"></button><button class="nav-dot" aria-label="Go to slide 6"></button><button class="nav-dot" aria-label="Go to slide 7"></button><button class="nav-dot" aria-label="Go to slide 8"></button><button class="nav-dot" aria-label="Go to slide 9"></button><button class="nav-dot" aria-label="Go to slide 10"></button><button class="nav-dot" aria-label="Go to slide 11"></button><button class="nav-dot" aria-label="Go to slide 12"></button><button class="nav-dot" aria-label="Go to slide 13"></button><button class="nav-dot" aria-label="Go to slide 14"></button></nav>
+<style>
+/* slide 1 — HOOK / TITLE: left-set wordmark + right-bleed lava cube */
+#slide-1.s1 {
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+}
+
+#slide-1 .s1-grid {
+  background-size: 120px 120px;
+  opacity: 0.5;
+  mask-image: radial-gradient(ellipse 70% 80% at 28% 50%, black 25%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 28% 50%, black 25%, transparent 78%);
+}
+
+/* lava-cube hero — near-black bg merges into the slide */
+#slide-1 .s1-hero {
+  position: absolute;
+  right: -3vw;
+  bottom: -4vh;
+  width: 44vw;
+  max-width: 760px;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.95;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(100deg, transparent 0%, black 26%);
+  mask-image: linear-gradient(100deg, transparent 0%, black 26%);
+  filter: saturate(1.05);
+}
+
+#slide-1 .s1-content {
+  position: relative;
+  z-index: 2;
+  max-width: 980px;
+}
+
+#slide-1 .s1-mark {
+  justify-content: flex-start;
+  margin-bottom: 40px;
+}
+#slide-1 .s1-mark::after { display: none; }
+
+#slide-1 .s1-title {
+  display: block;
+  width: clamp(360px, 46vw, 720px);
+  height: auto;
+  margin: 8px 0 52px -4px;
+  image-rendering: -webkit-optimize-contrast;
+  filter: drop-shadow(0 8px 40px rgba(0,0,0,0.5));
+}
+
+#slide-1 .s1-sub {
+  margin: 0 0 64px;
+  max-width: 760px;
+}
+#slide-1 .s1-sub .em-display { display: inline; margin-top: 0; font-size: 1em; }
+
+#slide-1 .s1-tags { justify-content: flex-start; }
+
+@media (max-width: 1200px) {
+  #slide-1 .s1-hero { opacity: 0.55; right: -8vw; }
+  #slide-1 .s1-content { max-width: 100%; }
+}
+</style>
+<section class="slide s1" id="slide-1">
+  <div class="s1-grid"></div>
+  <img class="s1-hero" src="assets/art/hero-2.png" alt="Molten lava cube — the GULAG mascot, magma cracks glowing through glass">
+
+  <div class="slide-head">
+    <div class="brand-stamp">GULAG</div>
+    <span>Investor Deck · 2026</span>
+  </div>
+
+  <div class="s1-content">
+    <div class="s1-mark">The only way trading becomes a sport</div>
+    <img class="s1-title" src="assets/logos/gulag-wordmark-grad.png" alt="GULAG">
+    <h1 style="position:absolute;left:-9999px">GULAG</h1>
+    <div class="s1-sub">
+      A PvP trading arena
+      <span class="em-display">where skill is the only edge.</span>
+    </div>
+    <div class="s1-tags">
+      <span>Off-chain</span>
+      <span class="dot"></span>
+      <span>Pure skill</span>
+      <span class="dot"></span>
+      <span>Every market</span>
+      <span class="dot"></span>
+      <span>Real stakes</span>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>01 / 14</span>
+    <span>Hook</span>
+  </div>
+</section>
+<style>
+#slide-2 { justify-content: center; }
+#slide-2 .s2-shard {
+  position: absolute;
+  right: -120px;
+  bottom: -140px;
+  width: 620px;
+  height: 620px;
+  object-fit: contain;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+#slide-2 .s2-agenda-head {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 64px;
+}
+#slide-2 .s2-agenda-title {
+  font-size: clamp(64px, 7.4vw, 116px);
+  line-height: 0.9;
+}
+#slide-2 .s2-agenda-title .em-display { font-size: 1.02em; }
+#slide-2 .s2-list {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 96px;
+  row-gap: 0;
+}
+#slide-2 .s2-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 28px;
+  padding: 26px 0 22px;
+  border-bottom: 1px solid var(--rule);
+}
+#slide-2 .s2-item:first-child,
+#slide-2 .s2-item:nth-child(2) {
+  border-top: 1px solid var(--rule);
+}
+#slide-2 .s2-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  font-size: 30px;
+  letter-spacing: -0.01em;
+  color: var(--forge);
+  line-height: 1;
+  font-feature-settings: "tnum";
+}
+#slide-2 .s2-name {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 600;
+  font-size: 26px;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1;
+  transition: color 0.25s ease;
+}
+#slide-2 .s2-item:hover .s2-name { color: var(--forge); }
+@media (max-width: 1200px) {
+  #slide-2 .s2-list { column-gap: 56px; }
+}
+</style>
+<section class="slide s2" id="slide-2">
+  <div class="slide-head"><div class="brand-stamp">GULAG</div><span>Contents</span></div>
+
+  <img class="s2-shard" src="assets/art/shard-2.png" alt="">
+
+  <div class="s2-agenda-head">
+    <div class="eyebrow">Today's Agenda</div>
+    <h1 class="h1 s2-agenda-title">Where we're<br><span class="em-display">going.</span></h1>
+  </div>
+
+  <div class="s2-list">
+    <div class="s2-item"><span class="s2-num">01</span><span class="s2-name">The Problem</span></div>
+    <div class="s2-item"><span class="s2-num">02</span><span class="s2-name">What Is&nbsp;Gulag</span></div>
+    <div class="s2-item"><span class="s2-num">03</span><span class="s2-name">How It Works</span></div>
+    <div class="s2-item"><span class="s2-num">04</span><span class="s2-name">Inside a Match</span></div>
+    <div class="s2-item"><span class="s2-num">05</span><span class="s2-name">Market Opportunity</span></div>
+    <div class="s2-item"><span class="s2-num">06</span><span class="s2-name">Competitors</span></div>
+    <div class="s2-item"><span class="s2-num">07</span><span class="s2-name">Revenue Model</span></div>
+    <div class="s2-item"><span class="s2-num">08</span><span class="s2-name">Game Modes</span></div>
+    <div class="s2-item"><span class="s2-num">09</span><span class="s2-name">Roadmap</span></div>
+    <div class="s2-item"><span class="s2-num">10</span><span class="s2-name">The Team</span></div>
+  </div>
+
+  <div class="slide-foot"><span>02 / 14</span><span>Agenda</span></div>
+</section>
+<style>
+#slide-3 {
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 55% 60% at 96% 8%, rgba(255,106,0,0.07), transparent 60%),
+    var(--bg);
+}
+
+#slide-3 .s3-body {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 84px;
+  align-items: center;
+  width: 100%;
+  max-width: 1640px;
+}
+
+#slide-3 .s3-copy {
+  max-width: 620px;
+}
+
+#slide-3 .h1 {
+  font-size: clamp(56px, 6vw, 92px);
+  margin-bottom: 44px;
+}
+
+#slide-3 .s3-lede {
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink-mute);
+  letter-spacing: -0.005em;
+  margin-bottom: 28px;
+}
+
+#slide-3 .s3-emph {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 32px 0;
+  padding-left: 22px;
+  border-left: 2px solid var(--forge);
+}
+
+#slide-3 .s3-emph .e { color: var(--forge); font-weight: 700; }
+
+#slide-3 .s3-close {
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--ink-mute);
+  letter-spacing: -0.005em;
+}
+
+#slide-3 .s3-close .e-light { color: var(--ink); font-weight: 600; }
+
+/* browser frame for screenshot */
+#slide-3 .s3-shot {
+  width: 100%;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-2);
+  box-shadow:
+    0 40px 90px -30px rgba(0,0,0,0.8),
+    0 0 0 1px rgba(255,255,255,0.015) inset,
+    0 60px 120px -60px rgba(255,106,0,0.12);
+}
+
+#slide-3 .s3-titlebar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 18px;
+  background: var(--bg-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+#slide-3 .s3-dots {
+  display: flex;
+  gap: 8px;
+}
+
+#slide-3 .s3-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--rule);
+}
+
+#slide-3 .s3-dots span:nth-child(1) { background: #C8430F; }
+
+#slide-3 .s3-url {
+  flex: 1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  text-align: center;
+  margin-right: 56px;
+}
+
+#slide-3 .s3-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 1200px) {
+  #slide-3 .s3-body { grid-template-columns: 1fr; gap: 48px; }
+}
+</style>
+<section class="slide s3" id="slide-3">
+  <div class="slide-head"><div class="brand-stamp">GULAG</div><span>What Is Gulag</span></div>
+
+  <div class="s3-body">
+    <div class="s3-copy">
+      <div class="eyebrow">What Is Gulag?</div>
+      <h1 class="h1">Trading, turned into a sport.</h1>
+      <p class="s3-lede">A PvP trading arena. Players pay an entry fee, receive identical virtual balances, and trade against live market prices. Best performance wins the prize pool.</p>
+      <p class="s3-emph"><span class="e">Not an exchange. Not a brokerage. A competitive arena.</span></p>
+      <p class="s3-close">Think poker tournaments, fantasy sports, and esports — but for trading. <span class="e-light">Everyone starts equal.</span> Skill, not capital, decides the winner. No real orders hit the market.</p>
+    </div>
+
+    <div class="s3-shot">
+      <div class="s3-titlebar">
+        <div class="s3-dots"><span></span><span></span><span></span></div>
+        <div class="s3-url">gulag.gg / tournaments</div>
+      </div>
+      <img src="assets/shots/tournaments-lobby.jpg" alt="Gulag tournaments lobby — live and scheduled matches">
+    </div>
+  </div>
+
+  <div class="slide-foot"><span>03 / 14</span><span>Definition</span></div>
+</section>
+<style>
+#slide-4 { justify-content: center; }
+#slide-4 .s3-title { font-size: clamp(52px, 6vw, 96px); margin-bottom: 30px; }
+#slide-4 .s4b { display: flex; flex-direction: column; gap: 28px; }
+#slide-4 .s4-lead {
+  max-width: 1080px; font-family: 'Inter', sans-serif; font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.5; color: var(--ink-mute); letter-spacing: -0.01em;
+}
+#slide-4 .s4-lead .e { color: var(--forge); font-weight: 600; }
+#slide-4 .s4-mid { display: grid; grid-template-columns: 1.62fr 1fr; gap: 40px; align-items: stretch; }
+#slide-4 .s4-hero {
+  border: 1px solid var(--rule); border-radius: 14px;
+  background: linear-gradient(180deg, var(--bg-2), var(--bg));
+  padding: 20px 26px 14px;
+  box-shadow: 0 30px 70px -34px rgba(0,0,0,0.85), 0 0 80px -34px rgba(232,80,28,0.20);
+  display: flex; flex-direction: column; justify-content: center;
+}
+#slide-4 .s4-hero-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--ink-dim); margin-bottom: 10px;
+}
+#slide-4 .s4-hero-head b { color: var(--ink); font-weight: 500; font-size: 13px; letter-spacing: 0; }
+#slide-4 .s4-hero-head b span { color: var(--forge); }
+#slide-4 .s4-svg { width: 100%; height: auto; }
+#slide-4 .s4-venues-v { display: flex; flex-direction: column; gap: 13px; justify-content: center; }
+#slide-4 .s4-vcard {
+  border: 1px solid var(--rule); border-left: 2px solid var(--forge); border-radius: 9px;
+  padding: 13px 16px; background: var(--bg-2); display: flex; flex-direction: column; gap: 6px;
+}
+#slide-4 .s4-vtop { display: flex; align-items: center; gap: 9px; }
+#slide-4 .s4-vtop img { width: 22px; height: 22px; object-fit: contain; border-radius: 5px; background: rgba(255,255,255,0.04); }
+#slide-4 .s4-vname { font-family: 'Satoshi', sans-serif; font-weight: 700; font-size: 15px; color: var(--ink); letter-spacing: -0.01em; }
+#slide-4 .s4-vtag { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--forge); }
+#slide-4 .s4-vmech { font-size: 12.5px; line-height: 1.45; color: var(--ink-mute); }
+#slide-4 .s4-vout { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-dim); }
+#slide-4 .s4-foot { border-top: 1px solid var(--rule); padding-top: 22px; display: flex; align-items: baseline; gap: 26px; flex-wrap: wrap; }
+#slide-4 .s4-foot-h { font-family: 'Satoshi', sans-serif; font-weight: 800; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: -0.03em; color: var(--ink); white-space: nowrap; }
+#slide-4 .s4-foot-h .e { color: var(--forge); }
+#slide-4 .s4-foot-sub { flex: 1; min-width: 320px; font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.5; color: var(--ink-mute); }
+#slide-4 .s4-foot-sub .e { color: var(--ink); font-weight: 600; }
+@media (max-width: 1200px) { #slide-4 .s4-mid { grid-template-columns: 1fr; gap: 28px; } }
+</style>
+<section class="slide s3 s4" id="slide-4">
+  <div class="slide-head">
+    <div class="brand-stamp">GULAG</div>
+    <span>The Problem</span>
+  </div>
+
+  <div class="eyebrow">The Problem</div>
+  <h1 class="h1 s3-title">Every venue retail trades on is built to extract from them.</h1>
+
+  <div class="s4b">
+    <div class="s4-lead">Retail doesn't lose because they're wrong — they lose because <span class="e">every venue is built to extract.</span> Stack the fees, spread, slippage, funding and liquidation risk, and most of a position is gone before skill ever decides anything.</div>
+
+    <div class="s4-mid">
+      <div class="s4-hero">
+        <div class="s4-hero-head"><b>Where <span>$1,000</span> in one position actually goes</b><span>The house-edge stack</span></div>
+        <svg class="s4-svg" viewBox="0 0 840 184" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="ext4" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E8501C"></stop><stop offset="100%" stop-color="#B5111D"></stop></linearGradient></defs>
+        <path d="M3 50 V44 H551.4 V50" fill="none" stroke="#E8501C" stroke-width="1.2" opacity="0.8"></path>
+        <text x="277.2" y="34" text-anchor="middle" fill="#E8501C" font-family="JetBrains Mono" font-size="11" letter-spacing="1.5" font-weight="600">EXTRACTED · $660 · 66%</text>
+        <path d="M557.4 50 V44 H837 V50" fill="none" stroke="#FF6A00" stroke-width="1.2" opacity="0.85"></path>
+        <text x="697.2" y="34" text-anchor="middle" fill="#FF6A00" font-family="JetBrains Mono" font-size="11" letter-spacing="1.5" font-weight="600">YOU KEEP · $340 · 34%</text>
+        <rect x="1.0" y="60" width="48.4" height="66" fill="url(#ext4)" rx="2"></rect>
+        <text x="25.2" y="148.0" text-anchor="middle" fill="#C4BCAF" font-family="JetBrains Mono" font-size="10">Fees</text>
+        <text x="25.2" y="163.0" text-anchor="middle" fill="#E8501C" font-family="JetBrains Mono" font-size="10.5" font-weight="600">-$60</text>
+        <rect x="51.4" y="60" width="73.6" height="66" fill="url(#ext4)" rx="2"></rect>
+        <text x="88.2" y="148.0" text-anchor="middle" fill="#C4BCAF" font-family="JetBrains Mono" font-size="10">Spread</text>
+        <text x="88.2" y="163.0" text-anchor="middle" fill="#E8501C" font-family="JetBrains Mono" font-size="10.5" font-weight="600">-$90</text>
+        <rect x="127.0" y="60" width="98.8" height="66" fill="url(#ext4)" rx="2"></rect>
+        <text x="176.4" y="148.0" text-anchor="middle" fill="#C4BCAF" font-family="JetBrains Mono" font-size="10">Slippage</text>
+        <text x="176.4" y="163.0" text-anchor="middle" fill="#E8501C" font-family="JetBrains Mono" font-size="10.5" font-weight="600">-$120</text>
+        <rect x="227.8" y="60" width="149.2" height="66" fill="url(#ext4)" rx="2"></rect>
+        <text x="302.4" y="148.0" text-anchor="middle" fill="#C4BCAF" font-family="JetBrains Mono" font-size="10">MEV / Funding</text>
+        <text x="302.4" y="163.0" text-anchor="middle" fill="#E8501C" font-family="JetBrains Mono" font-size="10.5" font-weight="600">-$180</text>
+        <rect x="379.0" y="60" width="174.4" height="66" fill="url(#ext4)" rx="2"></rect>
+        <text x="466.2" y="148.0" text-anchor="middle" fill="#C4BCAF" font-family="JetBrains Mono" font-size="10">Liquidation</text>
+        <text x="466.2" y="163.0" text-anchor="middle" fill="#E8501C" font-family="JetBrains Mono" font-size="10.5" font-weight="600">-$210</text>
+        <rect x="555.4" y="60" width="283.6" height="66" fill="rgba(255,106,0,0.20)" stroke="#FF6A00" stroke-width="1.5" rx="2"></rect>
+        <text x="697.2" y="101.0" text-anchor="middle" fill="#FF6A00" font-family="Satoshi" font-size="26" font-weight="800">$340</text>
+        <text x="697.2" y="148.0" text-anchor="middle" fill="#FF6A00" font-family="JetBrains Mono" font-size="10" letter-spacing="1">RETAIL KEEPS</text>
+        </svg>
+      </div>
+
+      <div class="s4-venues-v">
+        <div class="s4-vcard">
+          <div class="s4-vtop"><img src="assets/logos/comp/pumpfun.png" alt=""><span class="s4-vname">pump.fun</span><span class="s4-vtag">Memecoin</span></div>
+          <div class="s4-vmech">Snipers front-run entries, thin liquidity kills exits, rugs wipe positions outright.</div>
+          <div class="s4-vout">~80% of traders end in the red</div>
+        </div>
+        <div class="s4-vcard">
+          <div class="s4-vtop"><img src="assets/logos/comp/hyperliquid.png" alt=""><span class="s4-vname">Hyperliquid</span><span class="s4-vtag">Perps</span></div>
+          <div class="s4-vmech">Fees and funding compound on every position — even correct trades net near zero after a hold.</div>
+          <div class="s4-vout">Edge eroded · profits eaten</div>
+        </div>
+        <div class="s4-vcard">
+          <div class="s4-vtop"><img src="assets/logos/comp/polymarket.png" alt=""><span class="s4-vname">Polymarket</span><span class="s4-vtag">Prediction</span></div>
+          <div class="s4-vmech">Wide spreads and liquidity gaps eat your edge before you exit. Smart money already priced it in.</div>
+          <div class="s4-vout">No edge left to claim</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s4-foot">
+      <div class="s4-foot-h">Different surfaces. <span class="e">Same extraction.</span></div>
+      <div class="s4-foot-sub">Identical mechanics across every product — and even when retail is right, <span class="e">position size decides the payout.</span> No venue lets you win on skill alone.</div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>04 / 14</span>
+    <span>Problem</span>
+  </div>
+</section><style>
+#slide-5 { justify-content: center; background: radial-gradient(circle at 92% 14%, rgba(255,106,0,0.05), transparent 52%), var(--bg); }
+
+#slide-5 .s5-how-title { font-size: clamp(60px, 6.8vw, 112px); margin-bottom: 56px; }
+#slide-5 .s5-how-title .e { color: var(--forge); font-weight: 800; }
+
+#slide-5 .s5-how-body {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* LEFT: numbered vertical flow */
+#slide-5 .s5-flow {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule);
+}
+
+#slide-5 .s5-flow-step {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  align-items: baseline;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+
+#slide-5 .s5-flow-step::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -1px;
+  width: 0; height: 1px;
+  background: var(--forge);
+  transition: width 0.5s ease;
+}
+#slide-5 .s5-flow-step:hover::after { width: 100%; }
+
+#slide-5 .s5-flow-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--forge);
+  line-height: 1;
+}
+
+#slide-5 .s5-flow-text {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+#slide-5 .s5-flow-step:last-child .s5-flow-text { color: var(--forge); font-weight: 700; }
+
+/* RIGHT: browser frame + callout */
+#slide-5 .s5-right {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+#slide-5 .s5-browser {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-2);
+  box-shadow: 0 32px 80px -32px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,106,0,0.04);
+}
+
+#slide-5 .s5-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  background: var(--bg-3);
+  border-bottom: 1px solid var(--rule);
+}
+
+#slide-5 .s5-dots { display: flex; gap: 7px; }
+#slide-5 .s5-dots span { width: 10px; height: 10px; border-radius: 50%; background: var(--ink-faint); display: block; }
+#slide-5 .s5-dots span:first-child { background: var(--forge-deep); }
+
+#slide-5 .s5-url {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--ink-dim);
+  text-transform: lowercase;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 5px 14px;
+  flex: 1;
+}
+
+#slide-5 .s5-browser img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* WHY IT WORKS callout */
+#slide-5 .s5-why {
+  border: 1px solid var(--rule);
+  border-left: 2px solid var(--forge);
+  background: var(--bg-2);
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#slide-5 .s5-why-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--forge);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+#slide-5 .s5-why-label::before { content: ""; width: 22px; height: 1px; background: var(--forge); }
+
+#slide-5 .s5-why-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-mute);
+  letter-spacing: -0.005em;
+}
+#slide-5 .s5-why-text .e { color: var(--ink); font-weight: 600; }
+#slide-5 .s5-why-text .e-forge { color: var(--forge); font-weight: 600; }
+</style>
+<section class="slide s5" id="slide-5">
+  <div class="slide-head">
+    <div class="brand-stamp">GULAG</div>
+    <span>The Mechanism</span>
+  </div>
+
+  <div class="eyebrow">How It Works</div>
+  <h1 class="h1 s5-how-title">Six steps, <span class="e">one pool.</span></h1>
+
+  <div class="s5-how-body">
+    <!-- LEFT: numbered vertical flow -->
+    <div class="s5-flow">
+      <div class="s5-flow-step">
+        <div class="s5-flow-num">01</div>
+        <div class="s5-flow-text">Join a tournament</div>
+      </div>
+      <div class="s5-flow-step">
+        <div class="s5-flow-num">02</div>
+        <div class="s5-flow-text">Pay the entry fee</div>
+      </div>
+      <div class="s5-flow-step">
+        <div class="s5-flow-num">03</div>
+        <div class="s5-flow-text">The pool fills with players</div>
+      </div>
+      <div class="s5-flow-step">
+        <div class="s5-flow-num">04</div>
+        <div class="s5-flow-text">Tournament starts</div>
+      </div>
+      <div class="s5-flow-step">
+        <div class="s5-flow-num">05</div>
+        <div class="s5-flow-text">Trade live market prices</div>
+      </div>
+      <div class="s5-flow-step">
+        <div class="s5-flow-num">06</div>
+        <div class="s5-flow-text">Highest return wins the pool</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: screenshot + why-it-works callout -->
+    <div class="s5-right">
+      <div class="s5-browser">
+        <div class="s5-browser-bar">
+          <div class="s5-dots"><span></span><span></span><span></span></div>
+          <div class="s5-url">gulag.gg/tournaments/create</div>
+        </div>
+        <img src="assets/shots/create-format.jpg" alt="Create a tournament — choose a game format">
+      </div>
+
+      <div class="s5-why">
+        <div class="s5-why-label">Why it works</div>
+        <div class="s5-why-text">Trades are simulated — <span class="e">no slippage, no liquidity issues, instant fills.</span> Everyone faces the same market at the same time. <span class="e-forge">Pure skill.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>05 / 14</span>
+    <span>How</span>
+  </div>
+</section>
+<style>
+#slide-6 {
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 70% 80% at 92% 50%, rgba(255,106,0,0.10), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 0% 100%, rgba(255,106,0,0.05), transparent 60%),
+    var(--bg);
+}
+
+#slide-6 .s6-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+  margin-bottom: 44px;
+}
+
+#slide-6 .s6-title {
+  font-size: clamp(72px, 8vw, 132px);
+  margin-bottom: 0;
+  line-height: 0.86;
+}
+
+#slide-6 .s6-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  text-align: right;
+  line-height: 1.7;
+  padding-bottom: 8px;
+  white-space: nowrap;
+}
+#slide-6 .s6-kicker .e { color: var(--forge); font-weight: 600; }
+
+#slide-6 .s6-stage {
+  display: grid;
+  grid-template-columns: 0.78fr 1.55fr;
+  gap: 56px;
+  align-items: center;
+}
+
+/* ---- left copy rail ---- */
+#slide-6 .s6-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  border-left: 2px solid var(--forge);
+  padding-left: 28px;
+}
+
+#slide-6 .s6-lede {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 500;
+  font-size: clamp(20px, 1.6vw, 25px);
+  line-height: 1.38;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+#slide-6 .s6-lede .e { color: var(--forge); font-weight: 600; }
+
+#slide-6 .s6-fuse {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: clamp(24px, 2vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink-mute);
+}
+#slide-6 .s6-fuse .e { color: var(--forge); font-style: italic; font-weight: 400; }
+
+/* ---- monitor / browser frame ---- */
+#slide-6 .s6-frame {
+  position: relative;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--bg-2);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,0.4),
+    0 40px 90px -30px rgba(0,0,0,0.9),
+    0 0 120px -20px rgba(255,106,0,0.28);
+}
+
+#slide-6 .s6-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+#slide-6 .s6-chrome {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 18px;
+  background: linear-gradient(180deg, #1A1815, #131210);
+  border-bottom: 1px solid var(--rule);
+}
+
+#slide-6 .s6-dots { display: flex; gap: 8px; }
+#slide-6 .s6-dots span {
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--rule);
+}
+#slide-6 .s6-dots span:first-child { background: var(--forge-deep); }
+
+#slide-6 .s6-url {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-dim);
+  max-width: 340px;
+}
+#slide-6 .s6-url b { color: var(--ink-mute); font-weight: 500; }
+
+#slide-6 .s6-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--forge);
+  font-weight: 600;
+}
+#slide-6 .s6-live .dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--forge);
+  animation: s6-pulse 1.6s infinite ease-in-out;
+}
+@keyframes s6-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255,106,0,0.6); }
+  50% { opacity: 0.55; box-shadow: 0 0 0 6px rgba(255,106,0,0); }
+}
+
+#slide-6 .s6-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- feature chips ---- */
+#slide-6 .s6-chips {
+  margin-top: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#slide-6 .s6-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border: 1px solid var(--rule);
+  background: var(--bg-2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+#slide-6 .s6-chip::before {
+  content: "";
+  width: 5px; height: 5px;
+  background: var(--forge);
+  border-radius: 50%;
+  flex: none;
+}
+#slide-6 .s6-chip b { color: var(--ink); font-weight: 500; }
+#slide-6 .s6-ticker {
+  display: flex; align-items: center; gap: 24px;
+  padding: 9px 18px; background: #0A0910;
+  border-bottom: 1px solid var(--rule);
+  font-family: 'JetBrains Mono', monospace; font-size: 11px;
+  overflow: hidden; white-space: nowrap;
+}
+#slide-6 .s6-tick { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-mute); }
+#slide-6 .s6-tick img { width: 15px; height: 15px; object-fit: contain; }
+#slide-6 .s6-tick b { color: var(--ink); font-weight: 600; letter-spacing: 0.05em; }
+#slide-6 .s6-tick i { font-style: normal; }
+#slide-6 .s6-tick i.up { color: #3FB950; }
+#slide-6 .s6-tick i.dn { color: #E8501C; }
+#slide-6 .s6-tick-feed { margin-left: auto; color: var(--forge); letter-spacing: 0.2em; font-size: 10px; display:inline-flex; align-items:center; gap:7px; }
+#slide-6 .s6-tick-feed .dot { width:6px; height:6px; border-radius:50%; background:var(--forge); animation: s6-pulse 1.6s infinite ease-in-out; }
+</style>
+<section class="slide s6" id="slide-6">
+  <div class="slide-head">
+    <div class="brand-stamp">GULAG</div>
+    <span>Product</span>
+  </div>
+
+  <div class="s6-head">
+    <div>
+      <div class="eyebrow">Inside a Match</div>
+      <h1 class="h1 s6-title">The <span class="em-display">arena.</span></h1>
+    </div>
+    <div class="s6-kicker">
+      Live match · BTC-PERP<br>
+      <span class="e">Hyperliquid feed</span>
+    </div>
+  </div>
+
+  <div class="s6-stage">
+    <div class="s6-copy">
+      <div class="s6-lede">
+        Pay entry, the pool fills, the clock starts. Trade against
+        <span class="e">live Hyperliquid prices</span> — highest return when
+        time runs out takes the pool.
+      </div>
+      <div class="s6-fuse">
+        A Fortnite lobby <span class="e">fused</span> with a trading terminal.
+      </div>
+    </div>
+
+    <div class="s6-frame">
+      <div class="s6-chrome">
+        <div class="s6-dots"><span></span><span></span><span></span></div>
+        <div class="s6-url">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#6B655E" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+          gulag.gg/<b>match/live</b>
+        </div>
+        <span class="s6-live"><span class="dot"></span>Live · 08:42</span>
+      </div>
+      <div class="s6-ticker">
+        <div class="s6-tick"><img src="assets/logos/comp/btc.png" alt=""><b>BTC</b><span>$104,217</span><i class="up">+2.41%</i></div>
+        <div class="s6-tick"><img src="assets/logos/comp/eth.png" alt=""><b>ETH</b><span>$3,894</span><i class="up">+1.12%</i></div>
+        <div class="s6-tick"><img src="assets/logos/comp/sol.png" alt=""><b>SOL</b><span>$241.08</span><i class="dn">-0.83%</i></div>
+        <span class="s6-tick-feed"><span class="dot"></span>Hyperliquid · Live</span>
+      </div>
+      <img class="s6-shot" src="assets/shots/match-arena-1.jpg" alt="GULAG live match arena — BTC chart, order panel, live PnL and rank">
+    </div>
+  </div>
+
+  <div class="s6-chips">
+    <div class="s6-chip"><b>Live Hyperliquid prices</b></div>
+    <div class="s6-chip">Identical <b>$10k</b> balance</div>
+    <div class="s6-chip">Real-time <b>PnL &amp; rank</b></div>
+    <div class="s6-chip">Skull <b>bounties</b></div>
+  </div>
+
+  <div class="slide-foot">
+    <span>06 / 14</span>
+    <span>Inside</span>
+  </div>
+</section>
+<style>
+#slide-7 .s7-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 80px;
+  align-items: center;
+  width: 100%;
+}
+#slide-7 .s7-left {
+  display: flex;
+  flex-direction: column;
+}
+#slide-7 .s7-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+  margin-bottom: 36px;
+}
+#slide-7 .s7-stat {
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 30px 30px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  position: relative;
+}
+#slide-7 .s7-stat-num {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 800;
+  font-size: clamp(64px, 6.4vw, 92px);
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  color: var(--forge);
+}
+#slide-7 .s7-stat:nth-child(2) .s7-stat-num { color: var(--ink); }
+#slide-7 .s7-stat-desc {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-mute);
+  letter-spacing: -0.005em;
+}
+#slide-7 .s7-stat-desc .e-light { color: var(--ink); font-weight: 600; }
+#slide-7 .s7-copy {
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-mute);
+  letter-spacing: -0.005em;
+  max-width: 520px;
+}
+#slide-7 .s7-copy .e-light { color: var(--ink); font-weight: 600; }
+#slide-7 .s7-copy .e { color: var(--forge); font-weight: 600; }
+#slide-7 .s7-hub { max-width: 560px; margin: 0; }
+#slide-7 .s7-title { margin-bottom: 28px; }
+#slide-7 .s7-sub { margin-bottom: 56px; }
+@media (max-width: 1200px) {
+  #slide-7 .s7-layout { grid-template-columns: 1fr; gap: 56px; }
+  #slide-7 .s7-hub { max-width: 480px; margin: 0 auto; }
+}
+</style>
+<section class="slide s7" id="slide-7">
+  <div class="slide-head">
+    <div class="brand-stamp">GULAG</div>
+    <span>Market</span>
+  </div>
+
+  <div class="eyebrow">Expansion Surface</div>
+  <h1 class="h1 s7-title">Every market with a price<br>becomes a <span class="em-display">tournament.</span></h1>
+  <div class="s7-sub">The engine only needs a price feed. A new asset is <span class="e-light">a new tournament</span> — no infrastructure changes.</div>
+
+  <div class="s7-layout">
+    <div class="s7-left">
+      <div class="s7-stats">
+        <div class="s7-stat">
+          <div class="s7-stat-num">6+</div>
+          <div class="s7-stat-desc"><span class="e-light">asset classes supported day one</span> — crypto, stocks, forex, commodities, sports &amp; prediction markets.</div>
+        </div>
+        <div class="s7-stat">
+          <div class="s7-stat-num">$5B+</div>
+          <div class="s7-stat-desc"><span class="e-light">TAM</span> across competitive gaming, online poker, fantasy sports &amp; retail trading combined.</div>
+        </div>
+      </div>
+      <p class="s7-copy">The architecture <span class="e-light">doesn't change with the asset.</span> Plug in a live feed and <span class="e">the arena follows attention</span> — wherever a market is moving.</p>
+    </div>
+
+    <div class="s7-hub">
+      <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="hubGlow7" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FF6A00" stop-opacity="0.22"></stop><stop offset="45%" stop-color="#FF6A00" stop-opacity="0.06"></stop><stop offset="100%" stop-color="#FF6A00" stop-opacity="0"></stop></radialGradient>
+    <radialGradient id="coreGlow7" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FF6A00" stop-opacity="0.55"></stop><stop offset="100%" stop-color="#FF6A00" stop-opacity="0"></stop></radialGradient>
+      <clipPath id="clip_Crypto"><circle cx="250.0" cy="116.0" r="22"></circle></clipPath>
+      <clipPath id="clip_Prediction"><circle cx="366.0" cy="183.0" r="22"></circle></clipPath>
+      </defs>
+      <circle cx="250" cy="250" r="210" fill="url(#hubGlow7)"></circle>
+      <polygon points="250.0,116.0 366.0,183.0 366.0,317.0 250.0,384.0 134.0,317.0 134.0,183.0" fill="#FF6A00" fill-opacity="0.03" stroke="#FF6A00" stroke-opacity="0.14" stroke-width="1"></polygon>
+      <circle cx="250" cy="250" r="134" fill="none" stroke="#2A2724" stroke-width="1" stroke-dasharray="2 6" opacity="0.5"></circle>
+      <circle cx="250" cy="250" r="196" fill="none" stroke="#2A2724" stroke-width="1" stroke-dasharray="1 7" opacity="0.45"></circle>
+      <line x1="452.0" y1="250.0" x2="458.0" y2="250.0" stroke="#3F3B36" stroke-width="1" opacity="0.5"></line>
+      <line x1="450.3" y1="276.4" x2="456.2" y2="277.1" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="445.1" y1="302.3" x2="450.9" y2="303.8" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="436.6" y1="327.3" x2="442.2" y2="329.6" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="424.9" y1="351.0" x2="430.1" y2="354.0" stroke="#3F3B36" stroke-width="1" opacity="0.5"></line>
+      <line x1="410.3" y1="373.0" x2="415.0" y2="376.6" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="392.8" y1="392.8" x2="397.1" y2="397.1" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="373.0" y1="410.3" x2="376.6" y2="415.0" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="351.0" y1="424.9" x2="354.0" y2="430.1" stroke="#3F3B36" stroke-width="1" opacity="0.5"></line>
+      <line x1="327.3" y1="436.6" x2="329.6" y2="442.2" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="302.3" y1="445.1" x2="303.8" y2="450.9" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="276.4" y1="450.3" x2="277.1" y2="456.2" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="250.0" y1="452.0" x2="250.0" y2="458.0" stroke="#3F3B36" stroke-width="1" opacity="0.5"></line>
+      <line x1="223.6" y1="450.3" x2="222.9" y2="456.2" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="197.7" y1="445.1" x2="196.2" y2="450.9" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="172.7" y1="436.6" x2="170.4" y2="442.2" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="149.0" y1="424.9" x2="146.0" y2="430.1" stroke="#3F3B36" stroke-width="1" opacity="0.5"></line>
+      <line x1="127.0" y1="410.3" x2="123.4" y2="415.0" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="107.2" y1="392.8" x2="102.9" y2="397.1" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="89.7" y1="373.0" x2="85.0" y2="376.6" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="75.1" y1="351.0" x2="69.9" y2="354.0" stroke="#3F3B36" stroke-width="1" opacity="0.5"></line>
+      <line x1="63.4" y1="327.3" x2="57.8" y2="329.6" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="54.9" y1="302.3" x2="49.1" y2="303.8" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="49.7" y1="276.4" x2="43.8" y2="277.1" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="48.0" y1="250.0" x2="42.0" y2="250.0" stroke="#3F3B36" stroke-width="1" opacity="0.5"></line>
+      <line x1="49.7" y1="223.6" x2="43.8" y2="222.9" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="54.9" y1="197.7" x2="49.1" y2="196.2" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="63.4" y1="172.7" x2="57.8" y2="170.4" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="75.1" y1="149.0" x2="69.9" y2="146.0" stroke="#3F3B36" stroke-width="1" opacity="0.5"></line>
+      <line x1="89.7" y1="127.0" x2="85.0" y2="123.4" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="107.2" y1="107.2" x2="102.9" y2="102.9" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="127.0" y1="89.7" x2="123.4" y2="85.0" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="149.0" y1="75.1" x2="146.0" y2="69.9" stroke="#3F3B36" stroke-width="1" opacity="0.5"></line>
+      <line x1="172.7" y1="63.4" x2="170.4" y2="57.8" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="197.7" y1="54.9" x2="196.2" y2="49.1" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="223.6" y1="49.7" x2="222.9" y2="43.8" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="250.0" y1="48.0" x2="250.0" y2="42.0" stroke="#3F3B36" stroke-width="1" opacity="0.5"></line>
+      <line x1="276.4" y1="49.7" x2="277.1" y2="43.8" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="302.3" y1="54.9" x2="303.8" y2="49.1" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="327.3" y1="63.4" x2="329.6" y2="57.8" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="351.0" y1="75.1" x2="354.0" y2="69.9" stroke="#3F3B36" stroke-width="1" opacity="0.5"></line>
+      <line x1="373.0" y1="89.7" x2="376.6" y2="85.0" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="392.8" y1="107.2" x2="397.1" y2="102.9" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="410.3" y1="127.0" x2="415.0" y2="123.4" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="424.9" y1="149.0" x2="430.1" y2="146.0" stroke="#3F3B36" stroke-width="1" opacity="0.5"></line>
+      <line x1="436.6" y1="172.7" x2="442.2" y2="170.4" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="445.1" y1="197.7" x2="450.9" y2="196.2" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="450.3" y1="223.6" x2="456.2" y2="222.9" stroke="#3F3B36" stroke-width="1" opacity="0.22"></line>
+      <line x1="250" y1="250" x2="250.0" y2="116.0" stroke="#FF6A00" stroke-width="1.6" opacity="0.85"></line>
+      <line x1="250" y1="250" x2="366.0" y2="183.0" stroke="#FF6A00" stroke-width="1.2" opacity="0.5" stroke-dasharray="5 4"></line>
+      <line x1="250" y1="250" x2="366.0" y2="317.0" stroke="#2A2724" stroke-width="1" opacity="0.7" stroke-dasharray="4 5"></line>
+      <line x1="250" y1="250" x2="250.0" y2="384.0" stroke="#2A2724" stroke-width="1" opacity="0.7" stroke-dasharray="4 5"></line>
+      <line x1="250" y1="250" x2="134.0" y2="317.0" stroke="#2A2724" stroke-width="1" opacity="0.7" stroke-dasharray="4 5"></line>
+      <line x1="250" y1="250" x2="134.0" y2="183.0" stroke="#2A2724" stroke-width="1" opacity="0.7" stroke-dasharray="4 5"></line>
+      <circle cx="250.0" cy="116.0" r="29" fill="url(#coreGlow7)" opacity="0.7"></circle><circle cx="250.0" cy="116.0" r="25" fill="#15100C" stroke="#FF6A00" stroke-width="1.6"></circle>
+      <image href="assets/logos/comp/btc.png" x="226.0" y="92.0" width="48" height="48" clip-path="url(#clip_Crypto)"></image>
+      <text x="250.0" y="68.0" text-anchor="middle" fill="#F5F1EB" font-family="Satoshi" font-size="15" font-weight="600">Crypto</text>
+      <text x="250.0" y="83.0" text-anchor="middle" fill="#FF6A00" font-family="JetBrains Mono" font-size="8" letter-spacing="2">LIVE</text>
+      <circle cx="366.0" cy="183.0" r="25" fill="#130F0C" stroke="#FF6A00" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.9"></circle>
+      <image href="assets/logos/comp/polymarket.png" x="342.0" y="159.0" width="48" height="48" clip-path="url(#clip_Prediction)"></image>
+      <text x="407.6" y="159.0" text-anchor="middle" fill="#F5F1EB" font-family="Satoshi" font-size="15" font-weight="600">Prediction</text>
+      <text x="407.6" y="174.0" text-anchor="middle" fill="#FF6A00" font-family="JetBrains Mono" font-size="8" letter-spacing="2">UNLOCK</text>
+      <circle cx="366.0" cy="317.0" r="25" fill="#121118" stroke="#3F3B36" stroke-width="1.2"></circle>
+      <g transform="translate(366.0,317.0)" stroke="#6B655E" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-9 7 L-2 -1 L2 3 L9 -7"></path><path d="M9 -7 L3.5 -7 M9 -7 L9 -1.5"></path></g>
+      <text x="407.6" y="341.0" text-anchor="middle" fill="#F5F1EB" font-family="Satoshi" font-size="15" font-weight="600">Equities</text>
+      <text x="407.6" y="356.0" text-anchor="middle" fill="#6B655E" font-family="JetBrains Mono" font-size="8" letter-spacing="2">NEXT</text>
+      <circle cx="250.0" cy="384.0" r="25" fill="#121118" stroke="#3F3B36" stroke-width="1.2"></circle>
+      <g transform="translate(250.0,384.0)" stroke="#6B655E" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-8 -3.5 H5"></path><path d="M2.5 -6.5 L6 -3.5 L2.5 -0.5"></path><path d="M8 3.5 H-5"></path><path d="M-2.5 0.5 L-6 3.5 L-2.5 6.5"></path></g>
+      <text x="250.0" y="432.0" text-anchor="middle" fill="#F5F1EB" font-family="Satoshi" font-size="15" font-weight="600">Forex</text>
+      <text x="250.0" y="447.0" text-anchor="middle" fill="#6B655E" font-family="JetBrains Mono" font-size="8" letter-spacing="2">NEXT</text>
+      <circle cx="134.0" cy="317.0" r="25" fill="#121118" stroke="#3F3B36" stroke-width="1.2"></circle>
+      <g transform="translate(134.0,317.0)" stroke="#6B655E" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="0" cy="0" r="8.6" fill="none"></circle><path d="M0 -8.6 V8.6 M-8.6 0 H8.6"></path><path d="M-6 -6 Q0.5 0 -6 6"></path><path d="M6 -6 Q-0.5 0 6 6"></path></g>
+      <text x="92.4" y="341.0" text-anchor="middle" fill="#F5F1EB" font-family="Satoshi" font-size="15" font-weight="600">Sports</text>
+      <text x="92.4" y="356.0" text-anchor="middle" fill="#6B655E" font-family="JetBrains Mono" font-size="8" letter-spacing="2">NEXT</text>
+      <circle cx="134.0" cy="183.0" r="25" fill="#121118" stroke="#3F3B36" stroke-width="1.2"></circle>
+      <g transform="translate(134.0,183.0)" stroke="#6B655E" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -9.5 C5.5 -2 7.5 3.5 0 9.5 C-7.5 3.5 -5.5 -2 0 -9.5 Z"></path><path d="M-2 4.5 Q-3.5 1 -1.5 -1.5" opacity="0.7"></path></g>
+      <text x="92.4" y="159.0" text-anchor="middle" fill="#F5F1EB" font-family="Satoshi" font-size="15" font-weight="600">Commodities</text>
+      <text x="92.4" y="174.0" text-anchor="middle" fill="#6B655E" font-family="JetBrains Mono" font-size="8" letter-spacing="2">NEXT</text>
+      <circle cx="250" cy="250" r="60" fill="url(#coreGlow7)" opacity="0.85"></circle>
+      <circle cx="250" cy="250" r="54" fill="#0D0D12" stroke="#FF6A00" stroke-width="1.6"></circle>
+      <circle cx="250" cy="250" r="60" fill="none" stroke="#FF6A00" stroke-width="1" stroke-dasharray="3 5" opacity="0.45"></circle>
+      <image href="assets/logos/gulag-mark.png" x="222" y="218" width="56" height="56" opacity="0.96"></image>
+      </svg>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>07 / 14</span>
+    <span>Expansion</span>
+  </div>
+</section>
+<style>
+/* ===== SLIDE 8 — COMPETITIVE LANDSCAPE ===== */
+#slide-8 {
+  justify-content: center;
+  background: var(--bg);
+}
+#slide-8 .s8-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+#slide-8 .s8-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.35;
+  filter: saturate(0.85) contrast(1.05);
+}
+/* dark overlay so text stays readable over the art */
+#slide-8 .s8-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(13,13,18,0.55), rgba(13,13,18,0.86) 80%),
+    linear-gradient(180deg, rgba(13,13,18,0.82) 0%, rgba(13,13,18,0.62) 38%, rgba(13,13,18,0.62) 62%, rgba(13,13,18,0.9) 100%);
+}
+
+#slide-8 .s8-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1620px;
+  margin: 0 auto;
+}
+
+#slide-8 .s8-head-row {
+  margin-bottom: 64px;
+  max-width: 1100px;
+}
+#slide-8 .s8-h1 {
+  font-size: clamp(64px, 7.2vw, 116px);
+}
+#slide-8 .s8-h1 .em-display { font-size: 1.02em; }
+
+/* two-column comparison grid with a center vertical hairline */
+#slide-8 .s8-cols {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 0;
+}
+#slide-8 .s8-divider {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, var(--rule) 12%, var(--rule) 88%, transparent);
+  transform: translateX(-0.5px);
+}
+#slide-8 .s8-divider::before {
+  content: "VS";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 6px 0;
+  background: var(--bg);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--forge);
+  font-weight: 600;
+}
+
+#slide-8 .s8-col {
+  padding: 0 64px;
+  display: flex;
+  flex-direction: column;
+}
+#slide-8 .s8-col:first-child { padding-left: 0; }
+#slide-8 .s8-col:last-child { padding-right: 0; }
+
+#slide-8 .s8-col-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 22px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--rule);
+}
+#slide-8 .s8-col-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--forge);
+  font-weight: 500;
+}
+#slide-8 .s8-col-idx {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--ink-dim);
+  margin-left: auto;
+}
+
+#slide-8 .s8-items {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+#slide-8 .s8-item {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+#slide-8 .s8-item-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--forge);
+  padding-top: 5px;
+  font-weight: 500;
+}
+#slide-8 .s8-item-text {
+  font-size: 18px;
+  line-height: 1.58;
+  letter-spacing: -0.005em;
+  color: var(--ink-mute);
+}
+#slide-8 .s8-item-text .lead {
+  color: var(--ink);
+  font-weight: 600;
+}
+#slide-8 .s8-item-text .e { color: var(--forge); font-weight: 600; }
+
+@media (max-width: 1200px) {
+  #slide-8 .s8-col { padding: 0 36px; }
+  #slide-8 .s8-item-text { font-size: 16px; }
+}
+</style>
+<section class="slide s8" id="slide-8">
+  <div class="slide-head"><div class="brand-stamp">GULAG</div><span>Landscape</span></div>
+
+  <div class="s8-bg"><img src="assets/art/competitor.png" alt=""></div>
+
+  <div class="s8-inner">
+    <div class="s8-head-row">
+      <div class="eyebrow">Competitive Landscape</div>
+      <h1 class="h1 s8-h1">Direct &amp; <span class="em-display">indirect.</span></h1>
+    </div>
+
+    <div class="s8-cols">
+      <div class="s8-divider"></div>
+
+      <!-- DIRECT -->
+      <div class="s8-col">
+        <div class="s8-col-head">
+          <span class="s8-col-kicker">Direct Competitors</span>
+          <span class="s8-col-idx">A</span>
+        </div>
+        <div class="s8-items">
+          <div class="s8-item">
+            <span class="s8-item-num">01</span>
+            <p class="s8-item-text"><span class="lead">Paper-trading apps &amp; demo contests</span> — no real stakes, no prize pools, no competitive structure. <span class="e">No skin in the game.</span></p>
+          </div>
+          <div class="s8-item">
+            <span class="s8-item-num">02</span>
+            <p class="s8-item-text"><span class="lead">Exchanges like Hyperliquid</span> run trading competitions, but players use real capital, pay fees, face slippage, and start from unequal positions. <span class="e">Not a level playing field.</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- INDIRECT -->
+      <div class="s8-col">
+        <div class="s8-col-head">
+          <span class="s8-col-kicker">Indirect Competitors</span>
+          <span class="s8-col-idx">B</span>
+        </div>
+        <div class="s8-items">
+          <div class="s8-item">
+            <span class="s8-item-num">03</span>
+            <p class="s8-item-text"><span class="lead">Poker, fantasy sports, esports betting</span> — prove the model works, but none apply it to <span class="e">live market prediction with equal starting conditions.</span></p>
+          </div>
+          <div class="s8-item">
+            <span class="s8-item-num">04</span>
+            <p class="s8-item-text"><span class="lead">Prediction markets like Polymarket</span> let you bet on outcomes but suffer spreads, liquidity issues, and binary yes/no formats. <span class="e">No continuous trading-skill expression.</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot"><span>08 / 14</span><span>Competitors</span></div>
+</section>
+<style>
+/* Slide 9 reuses the base s8 revenue-model layout; scope the section chrome under #slide-9 */
+#slide-9 {
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg) 0%, var(--bg-2) 100%);
+}
+#slide-9 .s8-title { font-size: clamp(64px, 7vw, 112px); margin-bottom: 48px; }
+#slide-9 .s8-bullet-title .e { color: var(--forge); font-weight: 700; }
+</style>
+<section class="slide s9" id="slide-9">
+  <div class="slide-head">
+    <div class="brand-stamp">GULAG</div>
+    <span>Monetization</span>
+  </div>
+
+  <div class="eyebrow">Revenue Model</div>
+  <h1 class="h1 s8-title">Revenue<br>Model.</h1>
+
+  <div class="s8-body">
+    <div class="s8-bullets">
+      <div class="s8-bullet">
+        <div class="s8-bullet-num">01</div>
+        <div>
+          <div class="s8-bullet-title">Tournament rake — <span class="e">5% of every pool</span>.</div>
+          <div class="s8-bullet-detail">The dominant, recurring line. The same proven model that built poker rooms, esports leagues, and DFS — applied to a 10x larger market that never sleeps.</div>
+        </div>
+      </div>
+      <div class="s8-bullet">
+        <div class="s8-bullet-num">02</div>
+        <div>
+          <div class="s8-bullet-title">Sponsored events</div>
+          <div class="s8-bullet-detail">Branded tournaments, partner-funded prize pools, and featured placement. Every asset class is a sponsor — and a target audience.</div>
+        </div>
+      </div>
+      <div class="s8-bullet">
+        <div class="s8-bullet-num">03</div>
+        <div>
+          <div class="s8-bullet-title">Ecosystem APIs</div>
+          <div class="s8-bullet-detail">Public, documented endpoints for market makers, AI agents, and liquidity providers building on top of the arena.</div>
+        </div>
+      </div>
+      <div class="s8-bullet">
+        <div class="s8-bullet-num">04</div>
+        <div>
+          <div class="s8-bullet-title">B2B &amp; career — white-label</div>
+          <div class="s8-bullet-detail">Turnkey infrastructure for prop firms and scouts, plus verified-skill career pipelines. Linear scaling with the IP.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRAPHIC: compound revenue chart — 4 layers stack over time, base rake plus 3 layered lines -->
+    <div class="s8-chart-wrap">
+      <div class="s8-chart-head">
+        <div class="s8-chart-label">— Revenue compounds over time</div>
+        <div class="s8-chart-meta">Rake × Volume + Layered streams</div>
+      </div>
+
+      <svg class="s8-chart-svg" viewBox="0 0 580 430" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="s9rake" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#FF6A00" stop-opacity="0.95"></stop><stop offset="100%" stop-color="#FF6A00" stop-opacity="0.45"></stop></linearGradient>
+          <linearGradient id="s9spon" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#FFC300" stop-opacity="0.55"></stop><stop offset="100%" stop-color="#FFC300" stop-opacity="0.14"></stop></linearGradient>
+          <linearGradient id="s9api" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#C4BCAF" stop-opacity="0.34"></stop><stop offset="100%" stop-color="#C4BCAF" stop-opacity="0.08"></stop></linearGradient>
+          <linearGradient id="s9b2b" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#8B7D6B" stop-opacity="0.26"></stop><stop offset="100%" stop-color="#8B7D6B" stop-opacity="0.05"></stop></linearGradient>
+        </defs>
+        <!-- grid -->
+        <line x1="60" y1="100" x2="540" y2="100" stroke="#1B1916"></line>
+        <line x1="60" y1="170" x2="540" y2="170" stroke="#1B1916"></line>
+        <line x1="60" y1="240" x2="540" y2="240" stroke="#1B1916"></line>
+        <line x1="60" y1="310" x2="540" y2="310" stroke="#1B1916"></line>
+        <!-- stacked bands -->
+        <path d="M 60 350 C 110.0 350, 110.0 321, 160 321 C 210.0 321, 210.0 296, 260 296 C 310.0 296, 310.0 276, 360 276 C 400.0 276, 400.0 261, 440 261 C 490.0 261, 490.0 246, 540 246 L 540 370 C 490.0 370, 490.0 370, 440 370 C 400.0 370, 400.0 370, 360 370 C 310.0 370, 310.0 370, 260 370 C 210.0 370, 210.0 370, 160 370 C 110.0 370, 110.0 370, 60 370 Z" fill="url(#s9rake)"></path>
+        <path d="M 60 350 C 110.0 350, 110.0 300, 160 300 C 210.0 300, 210.0 262, 260 262 C 310.0 262, 310.0 230, 360 230 C 400.0 230, 400.0 204, 440 204 C 490.0 204, 490.0 181, 540 181 L 540 246 C 490.0 246, 490.0 261, 440 261 C 400.0 261, 400.0 276, 360 276 C 310.0 276, 310.0 296, 260 296 C 210.0 296, 210.0 321, 160 321 C 110.0 321, 110.0 350, 60 350 Z" fill="url(#s9spon)"></path>
+        <path d="M 60 350 C 110.0 350, 110.0 300, 160 300 C 210.0 300, 210.0 235, 260 235 C 310.0 235, 310.0 192, 360 192 C 400.0 192, 400.0 157, 440 157 C 490.0 157, 490.0 125, 540 125 L 540 181 C 490.0 181, 490.0 204, 440 204 C 400.0 204, 400.0 230, 360 230 C 310.0 230, 310.0 262, 260 262 C 210.0 262, 210.0 300, 160 300 C 110.0 300, 110.0 350, 60 350 Z" fill="url(#s9api)"></path>
+        <path d="M 60 350 C 110.0 350, 110.0 300, 160 300 C 210.0 300, 210.0 235, 260 235 C 310.0 235, 310.0 160, 360 160 C 400.0 160, 400.0 110, 440 110 C 490.0 110, 490.0 60, 540 60 L 540 125 C 490.0 125, 490.0 157, 440 157 C 400.0 157, 400.0 192, 360 192 C 310.0 192, 310.0 235, 260 235 C 210.0 235, 210.0 300, 160 300 C 110.0 300, 110.0 350, 60 350 Z" fill="url(#s9b2b)"></path>
+        <!-- boundary lines -->
+        <path d="M 60 350 C 110.0 350, 110.0 300, 160 300 C 210.0 300, 210.0 235, 260 235 C 310.0 235, 310.0 160, 360 160 C 400.0 160, 400.0 110, 440 110 C 490.0 110, 490.0 60, 540 60" fill="none" stroke="#8B7D6B" stroke-width="1.3" stroke-dasharray="2 4" opacity="0.8"></path>
+        <path d="M 60 350 C 110.0 350, 110.0 300, 160 300 C 210.0 300, 210.0 235, 260 235 C 310.0 235, 310.0 192, 360 192 C 400.0 192, 400.0 157, 440 157 C 490.0 157, 490.0 125, 540 125" fill="none" stroke="#C4BCAF" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.85"></path>
+        <path d="M 60 350 C 110.0 350, 110.0 300, 160 300 C 210.0 300, 210.0 262, 260 262 C 310.0 262, 310.0 230, 360 230 C 400.0 230, 400.0 204, 440 204 C 490.0 204, 490.0 181, 540 181" fill="none" stroke="#FFC300" stroke-width="1.8" opacity="0.95"></path>
+        <path d="M 60 350 C 110.0 350, 110.0 321, 160 321 C 210.0 321, 210.0 296, 260 296 C 310.0 296, 310.0 276, 360 276 C 400.0 276, 400.0 261, 440 261 C 490.0 261, 490.0 246, 540 246" fill="none" stroke="#FF6A00" stroke-width="2.6"></path>
+        <!-- axes -->
+        <line x1="60" y1="40" x2="60" y2="370" stroke="#2A2724"></line>
+        <line x1="60" y1="370" x2="540" y2="370" stroke="#2A2724"></line>
+        <!-- activation markers -->
+        <line x1="160" y1="321" x2="160" y2="378" stroke="#3F3B36" stroke-width="1" stroke-dasharray="2 3"></line>
+        <text x="160" y="392" text-anchor="middle" fill="#FFC300" font-family="JetBrains Mono" font-size="9" letter-spacing="1.2">+SPONSORED</text>
+        <line x1="260" y1="235" x2="260" y2="378" stroke="#3F3B36" stroke-width="1" stroke-dasharray="2 3"></line>
+        <text x="260" y="406" text-anchor="middle" fill="#C4BCAF" font-family="JetBrains Mono" font-size="9" letter-spacing="1.2">+APIs</text>
+        <line x1="360" y1="160" x2="360" y2="378" stroke="#3F3B36" stroke-width="1" stroke-dasharray="2 3"></line>
+        <text x="360" y="392" text-anchor="middle" fill="#8B7D6B" font-family="JetBrains Mono" font-size="9" letter-spacing="1.2">+B2B</text>
+        <!-- right-edge layer labels -->
+        <text x="548" y="312" fill="#FF6A00" font-family="JetBrains Mono" font-size="11" letter-spacing="1.2" font-weight="600">RAKE</text>
+        <text x="548" y="217" fill="#FFC300" font-family="JetBrains Mono" font-size="9.5" letter-spacing="1.2">SPONS</text>
+        <text x="548" y="157" fill="#C4BCAF" font-family="JetBrains Mono" font-size="9.5" letter-spacing="1.2">APIs</text>
+        <text x="548" y="96" fill="#8B7D6B" font-family="JetBrains Mono" font-size="9.5" letter-spacing="1.2">B2B</text>
+        <!-- axis labels -->
+        <text x="50" y="44" text-anchor="end" fill="#6B655E" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5">REV</text>
+        <text x="50" y="374" text-anchor="end" fill="#6B655E" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5">$0</text>
+        <text x="60" y="388" fill="#6B655E" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5">DAY 1</text>
+        <text x="540" y="406" text-anchor="end" fill="#FF6A00" font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" font-weight="600">SCALE →</text>
+        <text x="300" y="30" text-anchor="middle" fill="#A8A19A" font-family="JetBrains Mono" font-size="9" letter-spacing="2.5">EACH LAYER COMPOUNDS WITH VOLUME</text>
+      </svg>
+
+      <div class="s8-chart-legend">
+        <div class="s8-legend-item core">
+          <div class="s8-legend-swatch"></div>
+          <div><span class="name">Tournament rake</span> — 5% of pools · base</div>
+        </div>
+        <div class="s8-legend-item s8-l2">
+          <div class="s8-legend-swatch"></div>
+          <div><span class="name">Sponsored events</span> — branded · partners</div>
+        </div>
+        <div class="s8-legend-item s8-l3">
+          <div class="s8-legend-swatch"></div>
+          <div><span class="name">Ecosystem APIs</span> — market makers · AI agents</div>
+        </div>
+        <div class="s8-legend-item s8-l4">
+          <div class="s8-legend-swatch"></div>
+          <div><span class="name">B2B / career</span> — white-label · prop firms</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>09 / 14</span>
+    <span>Revenue</span>
+  </div>
+</section>
+<style>
+#slide-10 { justify-content: center; }
+
+#slide-10 .gm-title {
+  font-size: clamp(72px, 8.4vw, 132px);
+  margin-bottom: 56px;
+}
+#slide-10 .gm-title .em-display { font-size: 0.92em; }
+
+#slide-10 .gm-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+
+#slide-10 .gm-mode {
+  grid-column: span 2;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 30px 30px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: var(--bg);
+  position: relative;
+  transition: background 0.3s ease;
+  min-height: 232px;
+}
+#slide-10 .gm-mode:hover { background: var(--bg-2); }
+#slide-10 .gm-mode.wide { grid-column: span 3; }
+
+#slide-10 .gm-idx {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--forge);
+}
+
+#slide-10 .gm-name {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  color: var(--ink);
+}
+
+#slide-10 .gm-detail {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-mute);
+  letter-spacing: -0.005em;
+  max-width: 30ch;
+}
+
+#slide-10 .gm-glyph {
+  position: absolute;
+  top: 26px;
+  right: 28px;
+  width: 44px;
+  height: 44px;
+}
+#slide-10 .gm-glyph .pri { fill: var(--forge); }
+#slide-10 .gm-glyph .sec { fill: var(--ink-faint); }
+#slide-10 .gm-glyph .stk { stroke: var(--forge); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#slide-10 .gm-glyph .stk2 { stroke: var(--ink-faint); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+#slide-10 .gm-foot {
+  margin-top: 44px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+#slide-10 .gm-foot-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-right: 4px;
+}
+
+#slide-10 .gm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 20px;
+  border: 1px solid var(--rule);
+  background: var(--bg-2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+#slide-10 .gm-chip .dot {
+  width: 5px;
+  height: 5px;
+  background: var(--forge);
+  border-radius: 50%;
+}
+</style>
+<section class="slide s10" id="slide-10">
+  <div class="slide-head">
+    <div class="brand-stamp">GULAG</div>
+    <span>Modes</span>
+  </div>
+
+  <div class="eyebrow">Game Modes</div>
+  <h1 class="h1 gm-title">Five ways to <span class="em-display">compete.</span></h1>
+
+  <div class="gm-grid">
+    <div class="gm-mode">
+      <svg class="gm-glyph" viewBox="0 0 48 48">
+        <path class="pri" d="M5 24 L19 15 L19 33 Z"></path>
+        <path class="sec" d="M43 24 L29 15 L29 33 Z"></path>
+        <line class="stk" x1="24" y1="11" x2="24" y2="37"></line>
+      </svg>
+      <div class="gm-idx">01 · Head-to-head</div>
+      <div class="gm-name">1v1</div>
+      <div class="gm-detail">Two traders, one feed. Highest PnL when the clock runs out takes the pot.</div>
+    </div>
+
+    <div class="gm-mode">
+      <svg class="gm-glyph" viewBox="0 0 48 48">
+        <line class="stk" x1="11" y1="38" x2="36" y2="11"></line>
+        <line class="stk2" x1="37" y1="38" x2="12" y2="11"></line>
+        <line class="stk" x1="7" y1="34" x2="14" y2="41"></line>
+        <line class="stk2" x1="41" y1="34" x2="34" y2="41"></line>
+        <circle class="pri" cx="36" cy="11" r="2"></circle>
+        <circle class="sec" cx="12" cy="11" r="2"></circle>
+      </svg>
+      <div class="gm-idx">02 · Team vs team</div>
+      <div class="gm-name">Clan War</div>
+      <div class="gm-detail">Squads pool their books. Combined clan PnL decides which side walks free.</div>
+    </div>
+
+    <div class="gm-mode">
+      <svg class="gm-glyph" viewBox="0 0 48 48">
+        <circle class="stk2" cx="24" cy="24" r="15"></circle>
+        <circle class="stk" cx="24" cy="24" r="8.5"></circle>
+        <circle class="pri" cx="24" cy="24" r="3.5"></circle>
+      </svg>
+      <div class="gm-idx">03 · Practice</div>
+      <div class="gm-name">Trial</div>
+      <div class="gm-detail">Live markets, no stakes. Drill your edge and warm up before you wager.</div>
+    </div>
+
+    <div class="gm-mode wide">
+      <svg class="gm-glyph" viewBox="0 0 48 48">
+        <circle class="stk" cx="24" cy="24" r="16"></circle>
+        <circle class="pri" cx="24" cy="24" r="4.5"></circle>
+        <circle class="sec" cx="24" cy="6" r="2.6"></circle>
+        <circle class="sec" cx="40" cy="16" r="2.6"></circle>
+        <circle class="sec" cx="40" cy="32" r="2.6"></circle>
+        <circle class="sec" cx="24" cy="42" r="2.6"></circle>
+        <circle class="sec" cx="8" cy="32" r="2.6"></circle>
+        <circle class="sec" cx="8" cy="16" r="2.6"></circle>
+      </svg>
+      <div class="gm-idx">04 · Free-for-all</div>
+      <div class="gm-name">Rumble Pit</div>
+      <div class="gm-detail">Open lobby, hundreds of traders, one deep pool. Everyone in, top of the board takes the lion's share.</div>
+    </div>
+
+    <div class="gm-mode wide">
+      <svg class="gm-glyph" viewBox="0 0 48 48">
+        <line class="stk2" x1="12" y1="9" x2="12" y2="39"></line>
+        <line class="stk2" x1="21" y1="9" x2="21" y2="39"></line>
+        <line class="stk2" x1="30" y1="9" x2="30" y2="39"></line>
+        <line class="stk2" x1="9" y1="9" x2="33" y2="9"></line>
+        <line class="stk2" x1="9" y1="39" x2="33" y2="39"></line>
+        <path class="stk" d="M19 24 L42 24 M36 18 L43 24 L36 30"></path>
+      </svg>
+      <div class="gm-idx">05 · Win or stay jailed</div>
+      <div class="gm-name">Gulag Escape</div>
+      <div class="gm-detail">Last man standing. Survive each elimination round or you're locked in — only the final trader breaks out with the prize.</div>
+    </div>
+  </div>
+
+  <div class="gm-foot">
+    <span class="gm-foot-label">Scoring</span>
+    <span class="gm-chip"><span class="dot"></span>Highest PnL</span>
+    <span class="gm-chip"><span class="dot"></span>First to target</span>
+    <span class="gm-chip"><span class="dot"></span>Last standing</span>
+  </div>
+
+  <div class="slide-foot"><span>10 / 14</span><span>Game Modes</span></div>
+</section>
+<style>
+#slide-11 { justify-content: center; }
+#slide-11 .s11r-head { margin-bottom: 56px; }
+#slide-11 .s11r-title {
+  font-size: clamp(52px, 6vw, 92px);
+  max-width: 1400px;
+}
+#slide-11 .s11r-title .em-display { font-size: 1.02em; }
+
+/* roadmap timeline */
+#slide-11 .s11r-road { position: relative; }
+
+#slide-11 .s11r-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+
+/* top band: phase label + milestone title, bottom-aligned to the spine */
+#slide-11 .s11r-top {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 36px 26px 0;
+  min-height: 152px;
+}
+#slide-11 .s11r-top:not(:first-child) { padding-left: 36px; }
+
+#slide-11 .s11r-tag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--forge);
+  margin-bottom: 16px;
+}
+#slide-11 .s11r-tag .num { color: var(--forge); font-weight: 600; }
+#slide-11 .s11r-tag .stat {
+  color: var(--ink-dim);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  padding: 3px 8px;
+  border: 1px solid var(--rule);
+}
+#slide-11 .s11r-top.now .s11r-tag .stat {
+  color: var(--forge);
+  border-color: var(--forge);
+}
+
+#slide-11 .s11r-milestone {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: 23px;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+/* the molten spine band — full bleed across the slide gutters */
+#slide-11 .s11r-spine {
+  position: relative;
+  margin: 0 -96px;
+  height: 86px;
+}
+#slide-11 .s11r-spine img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.95;
+  pointer-events: none;
+}
+#slide-11 .s11r-spine::before {
+  content: "";
+  position: absolute;
+  left: 96px; right: 96px;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, transparent, rgba(255,106,0,0.55) 12%, rgba(255,106,0,0.85) 50%, rgba(255,106,0,0.55) 88%, transparent);
+  z-index: 1;
+}
+
+/* milestone dots row, aligned to the 4 columns over the spine */
+#slide-11 .s11r-dots {
+  position: absolute;
+  left: 96px; right: 96px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  z-index: 2;
+}
+#slide-11 .s11r-dot-cell {
+  display: flex;
+  justify-content: flex-start;
+  padding-left: 0;
+}
+#slide-11 .s11r-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--forge);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 22px 3px rgba(255,106,0,0.75);
+  position: relative;
+}
+#slide-11 .s11r-dot::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #FFC9A6;
+}
+#slide-11 .s11r-dot.future {
+  background: var(--bg-3);
+  border: 1px solid var(--forge);
+  box-shadow: 0 0 0 4px var(--bg), 0 0 14px 1px rgba(255,106,0,0.4);
+}
+#slide-11 .s11r-dot.future::after { background: var(--forge); inset: 5px; }
+
+/* bottom band: descriptions */
+#slide-11 .s11r-bot {
+  padding: 28px 36px 0 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink-mute);
+  letter-spacing: -0.005em;
+  border-right: 1px solid var(--rule);
+}
+#slide-11 .s11r-bot:not(:first-child) { padding-left: 36px; }
+#slide-11 .s11r-bot:last-child { border-right: none; }
+#slide-11 .s11r-bot .e-light { color: var(--ink); font-weight: 600; }
+#slide-11 .s11r-bot .e { color: var(--forge); font-weight: 600; }
+
+@media (max-width: 1200px) {
+  #slide-11 .s11r-spine { margin: 0 -56px; }
+  #slide-11 .s11r-spine::before,
+  #slide-11 .s11r-dots { left: 56px; right: 56px; }
+}
+</style>
+<section class="slide s11" id="slide-11">
+  <div class="slide-head"><div class="brand-stamp">GULAG</div><span>Roadmap</span></div>
+
+  <div class="s11r-head">
+    <div class="eyebrow">Roadmap</div>
+    <h1 class="h1 s11r-title">From crypto duels to <span class="em-display">an esport.</span></h1>
+  </div>
+
+  <div class="s11r-road">
+    <div class="s11r-row">
+      <div class="s11r-top now">
+        <div class="s11r-tag"><span class="num">Phase 01</span><span class="stat">Shipping</span></div>
+        <div class="s11r-milestone">Crypto PvP tournaments</div>
+      </div>
+      <div class="s11r-top">
+        <div class="s11r-tag"><span class="num">Phase 02</span><span class="stat">Next</span></div>
+        <div class="s11r-milestone">Squads &amp; ranked seasons</div>
+      </div>
+      <div class="s11r-top">
+        <div class="s11r-tag"><span class="num">Phase 03</span><span class="stat">Platform</span></div>
+        <div class="s11r-milestone">White-label engine</div>
+      </div>
+      <div class="s11r-top">
+        <div class="s11r-tag"><span class="num">Phase 04</span><span class="stat">Vision</span></div>
+        <div class="s11r-milestone">Esports infrastructure</div>
+      </div>
+    </div>
+
+    <div class="s11r-spine">
+      <img src="assets/art/roadmap.png" alt="">
+      <div class="s11r-dots">
+        <div class="s11r-dot-cell"><span class="s11r-dot"></span></div>
+        <div class="s11r-dot-cell"><span class="s11r-dot"></span></div>
+        <div class="s11r-dot-cell"><span class="s11r-dot future"></span></div>
+        <div class="s11r-dot-cell"><span class="s11r-dot future"></span></div>
+      </div>
+    </div>
+
+    <div class="s11r-row">
+      <div class="s11r-bot">
+        <span class="e-light">1v1 and open lobbies</span> on BTC / ETH feeds. Validate the core loop — <span class="e">entry fee, demo balance, live prices, prize pool</span>.
+      </div>
+      <div class="s11r-bot">
+        Squad mode, <span class="e-light">ranked seasons</span>, public profiles and sponsored tournaments. Expand feeds to <span class="e-light">stocks &amp; forex</span>.
+      </div>
+      <div class="s11r-bot">
+        APIs and a <span class="e-light">white-label tournament engine</span>; onboard third-party platforms. Add commodities, sports and prediction markets.
+      </div>
+      <div class="s11r-bot">
+        Full esports stack: <span class="e-light">global ranked seasons</span>, team leagues and <span class="e-light">live spectating</span>.
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot"><span>11 / 14</span><span>Roadmap</span></div>
+</section>
+<style>
+#slide-12 {
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 72% 52% at 50% 108%, rgba(255,106,0,0.10), transparent 60%),
+    var(--bg);
+}
+
+#slide-12 .s12-title {
+  font-size: clamp(58px, 6.4vw, 100px);
+  margin-bottom: 42px;
+}
+
+#slide-12 .s12-body {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 48px;
+  align-items: stretch;
+}
+
+/* ============ LEFT — native leaderboard ============ */
+#slide-12 .s12-board {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--bg-2), var(--bg));
+  overflow: hidden;
+  box-shadow: 0 30px 70px -32px rgba(0,0,0,0.85), 0 0 80px -30px rgba(255,106,0,0.16);
+  display: flex;
+  flex-direction: column;
+}
+
+#slide-12 .s12-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg-3);
+}
+#slide-12 .s12-board-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+#slide-12 .s12-board-title img { width: 17px; height: 17px; object-fit: contain; }
+#slide-12 .s12-live {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--forge);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+#slide-12 .s12-live .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--forge);
+  animation: s12-pulse 1.6s infinite ease-in-out;
+}
+@keyframes s12-pulse {
+  0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(255,106,0,0.6); }
+  50% { opacity: 0.5; box-shadow: 0 0 0 6px rgba(255,106,0,0); }
+}
+
+#slide-12 .s12-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 92px 64px 58px 60px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 22px;
+  height: 49px;
+  border-bottom: 1px solid var(--rule-2);
+}
+#slide-12 .s12-colhead {
+  height: 34px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  border-bottom: 1px solid var(--rule);
+}
+#slide-12 .s12-row:last-child { border-bottom: none; }
+#slide-12 .s12-row.lead {
+  background: linear-gradient(90deg, rgba(255,106,0,0.12), transparent 70%);
+}
+#slide-12 .s12-rank {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--ink-dim);
+  font-weight: 500;
+}
+#slide-12 .s12-row.lead .s12-rank { color: var(--forge); font-weight: 700; }
+#slide-12 .s12-trader {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#slide-12 .s12-tier {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tc, var(--ink-mute));
+  border: 1px solid color-mix(in srgb, var(--tc, #888) 40%, transparent);
+  background: color-mix(in srgb, var(--tc, #888) 12%, transparent);
+  border-radius: 4px;
+  padding: 3px 7px;
+  justify-self: start;
+  font-weight: 600;
+}
+#slide-12 .s12-elo {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--ink);
+  text-align: right;
+  font-weight: 500;
+}
+#slide-12 .s12-sk {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-mute);
+  text-align: right;
+  display: inline-flex; align-items: center; gap: 5px; justify-content: flex-end;
+}
+#slide-12 .s12-sk svg { width: 11px; height: 11px; }
+#slide-12 .s12-7d {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  text-align: right;
+}
+#slide-12 .s12-7d.up { color: #3FB950; }
+#slide-12 .s12-7d.dn { color: #E8501C; }
+#slide-12 .s12-colhead span { text-align: right; }
+#slide-12 .s12-colhead span.l { text-align: left; }
+
+/* ============ RIGHT — season ladder + stats ============ */
+#slide-12 .s12-right { display: flex; flex-direction: column; gap: 22px; }
+
+#slide-12 .s12-ladder {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 20px 22px 22px;
+  background: var(--bg-2);
+}
+#slide-12 .s12-ladder-head {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 18px;
+  display: flex; justify-content: space-between;
+}
+#slide-12 .s12-ladder-head b { color: var(--forge); font-weight: 500; }
+#slide-12 .lad-rows { display: flex; flex-direction: column-reverse; gap: 7px; }
+#slide-12 .lad-row {
+  height: 30px;
+  border-radius: 5px;
+  border-left: 3px solid var(--c);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 26%, transparent), color-mix(in srgb, var(--c) 4%, transparent));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 11px;
+  width: var(--w);
+}
+#slide-12 .lad-row .t {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+#slide-12 .lad-row .e {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--ink-mute);
+  letter-spacing: 0.06em;
+}
+
+#slide-12 .s12-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+#slide-12 .s12-stat {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 16px 18px;
+  background: var(--bg-2);
+  display: flex; flex-direction: column; gap: 7px;
+}
+#slide-12 .s12-stat-top { display: flex; align-items: baseline; gap: 9px; }
+#slide-12 .s12-stat-name {
+  font-family: 'Satoshi', sans-serif; font-weight: 700; font-size: 16px;
+  letter-spacing: -0.02em; color: var(--ink);
+}
+#slide-12 .s12-stat-meta {
+  font-family: 'JetBrains Mono', monospace; font-size: 8px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--forge);
+}
+#slide-12 .s12-stat-detail {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.55;
+  color: var(--ink-mute);
+}
+#slide-12 .s12-stat-detail .e { color: var(--ink); font-weight: 600; }
+
+@media (max-width: 1200px) {
+  #slide-12 .s12-body { grid-template-columns: 1fr; gap: 36px; }
+}
+#slide-12 .s12-feed {
+  display: flex; align-items: center; gap: 20px;
+  padding: 11px 22px; border-top: 1px solid var(--rule); background: var(--bg-3);
+  font-family: 'JetBrains Mono', monospace; font-size: 10.5px; overflow: hidden; white-space: nowrap;
+}
+#slide-12 .s12-feed .lbl { color: var(--ink-dim); letter-spacing: 0.2em; }
+#slide-12 .s12-feed .mk { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-mute); }
+#slide-12 .s12-feed .mk img { width: 14px; height: 14px; object-fit: contain; }
+#slide-12 .s12-feed .mk b { color: var(--ink); font-weight: 600; }
+#slide-12 .s12-feed .mk .up { color: #3FB950; } #slide-12 .s12-feed .mk .dn { color: #E8501C; }
+</style>
+<section class="slide s12" id="slide-12">
+  <div class="slide-head">
+    <div class="brand-stamp">GULAG</div>
+    <span>Traction</span>
+  </div>
+
+  <div class="eyebrow">Gamification &amp; Ranks</div>
+  <h1 class="h1 s12-title">Live arena. <span class="em-display">Real ladders.</span></h1>
+
+  <div class="s12-body">
+    <!-- LEFT: native global leaderboard -->
+    <div class="s12-board">
+      <div class="s12-board-head">
+        <span class="s12-board-title"><img src="assets/logos/gulag-mark.png" alt="">Global Leaderboard</span>
+        <span class="s12-live"><span class="dot"></span>Live ELO</span>
+      </div>
+      <div class="s12-row s12-colhead">
+        <span class="l">#</span><span class="l">Trader</span><span class="l">Tier</span><span>ELO</span><span>Skulls</span><span>7D</span>
+      </div>
+      <div class="s12-row lead">
+        <span class="s12-rank">01</span>
+        <span class="s12-trader">vortex.sol</span>
+        <span class="s12-tier" style="--tc:#FF6A00">Onyx</span>
+        <span class="s12-elo">2,418</span>
+        <span class="s12-sk"><svg viewBox="0 0 24 24" fill="#FF6A00"><path d="M12 2C7 2 4 5.5 4 10c0 2.6 1.3 4.6 3 5.8V19a1 1 0 0 0 1 1h1.5v-2H11v2h2v-2h1.5v2H16a1 1 0 0 0 1-1v-3.2c1.7-1.2 3-3.2 3-5.8 0-4.5-3-8-8-8Zm-3 9.5A1.5 1.5 0 1 1 9 8.5a1.5 1.5 0 0 1 0 3Zm6 0A1.5 1.5 0 1 1 15 8.5a1.5 1.5 0 0 1 0 3Z"></path></svg>142</span>
+        <span class="s12-7d up">+38%</span>
+      </div>
+      <div class="s12-row">
+        <span class="s12-rank">02</span>
+        <span class="s12-trader">0xLiquidator</span>
+        <span class="s12-tier" style="--tc:#7DD0E0">Diamond</span>
+        <span class="s12-elo">2,287</span>
+        <span class="s12-sk">118</span>
+        <span class="s12-7d up">+24%</span>
+      </div>
+      <div class="s12-row">
+        <span class="s12-rank">03</span>
+        <span class="s12-trader">sol_sniper</span>
+        <span class="s12-tier" style="--tc:#7DD0E0">Diamond</span>
+        <span class="s12-elo">2,201</span>
+        <span class="s12-sk">96</span>
+        <span class="s12-7d up">+19%</span>
+      </div>
+      <div class="s12-row">
+        <span class="s12-rank">04</span>
+        <span class="s12-trader">ghostbid</span>
+        <span class="s12-tier" style="--tc:#B8C4D6">Platinum</span>
+        <span class="s12-elo">2,074</span>
+        <span class="s12-sk">71</span>
+        <span class="s12-7d up">+12%</span>
+      </div>
+      <div class="s12-row">
+        <span class="s12-rank">05</span>
+        <span class="s12-trader">rugproof.eth</span>
+        <span class="s12-tier" style="--tc:#B8C4D6">Platinum</span>
+        <span class="s12-elo">1,998</span>
+        <span class="s12-sk">63</span>
+        <span class="s12-7d up">+9%</span>
+      </div>
+      <div class="s12-row">
+        <span class="s12-rank">06</span>
+        <span class="s12-trader">maxpain</span>
+        <span class="s12-tier" style="--tc:#FFC300">Gold</span>
+        <span class="s12-elo">1,902</span>
+        <span class="s12-sk">54</span>
+        <span class="s12-7d dn">-4%</span>
+      </div>
+      <div class="s12-row">
+        <span class="s12-rank">07</span>
+        <span class="s12-trader">deltaorca</span>
+        <span class="s12-tier" style="--tc:#FFC300">Gold</span>
+        <span class="s12-elo">1,847</span>
+        <span class="s12-sk">48</span>
+        <span class="s12-7d up">+6%</span>
+      </div>
+      <div class="s12-row">
+        <span class="s12-rank">08</span>
+        <span class="s12-trader">coldwallet</span>
+        <span class="s12-tier" style="--tc:#C4BCAF">Silver</span>
+        <span class="s12-elo">1,765</span>
+        <span class="s12-sk">39</span>
+        <span class="s12-7d up">+14%</span>
+      </div>
+      <div class="s12-feed">
+        <span class="lbl">Live feeds</span>
+        <span class="mk"><img src="assets/logos/comp/btc.png" alt=""><b>BTC</b><span class="up">+2.4%</span></span>
+        <span class="mk"><img src="assets/logos/comp/eth.png" alt=""><b>ETH</b><span class="up">+1.1%</span></span>
+        <span class="mk"><img src="assets/logos/comp/sol.png" alt=""><b>SOL</b><span class="dn">-0.8%</span></span>
+        <span class="mk"><img src="assets/logos/comp/avax.png" alt=""><b>AVAX</b><span class="up">+3.2%</span></span>
+        <span class="mk"><img src="assets/logos/comp/link.png" alt=""><b>LINK</b><span class="up">+0.6%</span></span>
+      </div>
+    </div>
+
+    <!-- RIGHT: season ladder + ranking mechanics -->
+    <div class="s12-right">
+      <div class="s12-ladder">
+        <div class="s12-ladder-head"><span>Season Ladder</span><b>VI Tiers · the climb</b></div>
+        <div class="lad-rows">
+          <div class="lad-row" style="--c:#C0894E;--w:42%"><span class="t">Bronze</span><span class="e">800+</span></div>
+          <div class="lad-row" style="--c:#C4BCAF;--w:54%"><span class="t">Silver</span><span class="e">1100+</span></div>
+          <div class="lad-row" style="--c:#FFC300;--w:66%"><span class="t">Gold</span><span class="e">1400+</span></div>
+          <div class="lad-row" style="--c:#B8C4D6;--w:78%"><span class="t">Platinum</span><span class="e">1700+</span></div>
+          <div class="lad-row" style="--c:#7DD0E0;--w:90%"><span class="t">Diamond</span><span class="e">2000+</span></div>
+          <div class="lad-row" style="--c:#FF6A00;--w:100%"><span class="t">Onyx</span><span class="e">2300+</span></div>
+        </div>
+      </div>
+
+      <div class="s12-stats">
+        <div class="s12-stat">
+          <div class="s12-stat-top"><span class="s12-stat-name">Global ELO</span><span class="s12-stat-meta">K=32</span></div>
+          <div class="s12-stat-detail">Clan results roll in as an <span class="e">averaged delta.</span></div>
+        </div>
+        <div class="s12-stat">
+          <div class="s12-stat-top"><span class="s12-stat-name">Clans</span><span class="s12-stat-meta">Clan Wars</span></div>
+          <div class="s12-stat-detail">Pooled ELO. <span class="e">Winnings split by seat.</span></div>
+        </div>
+        <div class="s12-stat">
+          <div class="s12-stat-top"><span class="s12-stat-name">Skulls</span><span class="s12-stat-meta">24h Decay</span></div>
+          <div class="s12-stat-detail">Bounties that <span class="e">decay after 24h.</span></div>
+        </div>
+        <div class="s12-stat">
+          <div class="s12-stat-top"><span class="s12-stat-name">Seasons</span><span class="s12-stat-meta">Resets</span></div>
+          <div class="s12-stat-detail">Quarterly resets <span class="e">keep the climb live.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>12 / 14</span>
+    <span>Ladders</span>
+  </div>
+</section>
+<style>
+#slide-13 .s2-portrait {
+  background: var(--bg-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+/* kill the base "—" placeholder glyph */
+#slide-13 .s2-portrait::after { content: none; }
+/* keep the faint diagonal hatch (base ::before) but push it under the mark */
+#slide-13 .s2-portrait::before { z-index: 0; }
+
+/* subtle cube-skull watermark */
+#slide-13 .s13-skull {
+  position: absolute;
+  width: 56%;
+  height: 56%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  opacity: 0.5;
+}
+#slide-13 .s13-skull .edge { fill: none; stroke: var(--ink-faint); stroke-width: 1.1; }
+#slide-13 .s13-skull .face { fill: rgba(255,106,0,0.03); }
+#slide-13 .s13-skull .eye  { fill: var(--ink-faint); }
+
+/* the forge-tinted monogram letterform */
+#slide-13 .s13-mono {
+  position: relative;
+  z-index: 2;
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 800;
+  font-size: clamp(64px, 6vw, 104px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, var(--forge) 0%, var(--forge-deep) 70%, var(--bronze) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--forge);
+  text-shadow: 0 0 38px rgba(255,106,0,0.18);
+}
+
+/* hairline corner ticks for a forged, machined feel */
+#slide-13 .s2-portrait .s13-corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--rule);
+  border-style: solid;
+  z-index: 2;
+}
+#slide-13 .s13-corner.tl { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
+#slide-13 .s13-corner.br { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+
+@media (max-width: 1200px) {
+  #slide-13 .s2-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+<section class="slide s2 s13" id="slide-13">
+  <div class="slide-head">
+    <div class="brand-stamp">GULAG</div>
+    <span>Founders</span>
+  </div>
+
+  <div class="eyebrow">The Team</div>
+  <h1 class="h1 s2-title">Meet the team.</h1>
+
+  <div class="s2-grid">
+    <div class="s2-card">
+      <div class="s2-card-num">01</div>
+      <div class="s2-portrait">
+        <svg class="s13-skull" viewBox="0 0 100 100" aria-hidden="true">
+          <polygon class="face" points="50,18 82,36 82,64 50,82 18,64 18,36"></polygon>
+          <path class="edge" d="M50 18 L82 36 L82 64 L50 82 L18 64 L18 36 Z M50 18 L50 50 M50 50 L82 36 M50 50 L18 36"></path>
+          <circle class="eye" cx="40" cy="58" r="3.4"></circle>
+          <circle class="eye" cx="60" cy="58" r="3.4"></circle>
+        </svg>
+        <span class="s13-corner tl"></span>
+        <span class="s13-corner br"></span>
+        <span class="s13-mono">D</span>
+      </div>
+      <div class="s2-card-name">David</div>
+      <div class="s2-card-role">Co-founder</div>
+    </div>
+
+    <div class="s2-card">
+      <div class="s2-card-num">02</div>
+      <div class="s2-portrait">
+        <svg class="s13-skull" viewBox="0 0 100 100" aria-hidden="true">
+          <polygon class="face" points="50,18 82,36 82,64 50,82 18,64 18,36"></polygon>
+          <path class="edge" d="M50 18 L82 36 L82 64 L50 82 L18 64 L18 36 Z M50 18 L50 50 M50 50 L82 36 M50 50 L18 36"></path>
+          <circle class="eye" cx="40" cy="58" r="3.4"></circle>
+          <circle class="eye" cx="60" cy="58" r="3.4"></circle>
+        </svg>
+        <span class="s13-corner tl"></span>
+        <span class="s13-corner br"></span>
+        <span class="s13-mono">S</span>
+      </div>
+      <div class="s2-card-name">Sweep</div>
+      <div class="s2-card-role">Co-founder</div>
+    </div>
+
+    <div class="s2-card">
+      <div class="s2-card-num">03</div>
+      <div class="s2-portrait">
+        <svg class="s13-skull" viewBox="0 0 100 100" aria-hidden="true">
+          <polygon class="face" points="50,18 82,36 82,64 50,82 18,64 18,36"></polygon>
+          <path class="edge" d="M50 18 L82 36 L82 64 L50 82 L18 64 L18 36 Z M50 18 L50 50 M50 50 L82 36 M50 50 L18 36"></path>
+          <circle class="eye" cx="40" cy="58" r="3.4"></circle>
+          <circle class="eye" cx="60" cy="58" r="3.4"></circle>
+        </svg>
+        <span class="s13-corner tl"></span>
+        <span class="s13-corner br"></span>
+        <span class="s13-mono">J</span>
+      </div>
+      <div class="s2-card-name">Jeremy</div>
+      <div class="s2-card-role">Co-founder</div>
+    </div>
+
+    <div class="s2-card">
+      <div class="s2-card-num">04</div>
+      <div class="s2-portrait">
+        <svg class="s13-skull" viewBox="0 0 100 100" aria-hidden="true">
+          <polygon class="face" points="50,18 82,36 82,64 50,82 18,64 18,36"></polygon>
+          <path class="edge" d="M50 18 L82 36 L82 64 L50 82 L18 64 L18 36 Z M50 18 L50 50 M50 50 L82 36 M50 50 L18 36"></path>
+          <circle class="eye" cx="40" cy="58" r="3.4"></circle>
+          <circle class="eye" cx="60" cy="58" r="3.4"></circle>
+        </svg>
+        <span class="s13-corner tl"></span>
+        <span class="s13-corner br"></span>
+        <span class="s13-mono">A</span>
+      </div>
+      <div class="s2-card-name">Abbas</div>
+      <div class="s2-card-role">Co-founder</div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>13 / 14</span>
+    <span>Team</span>
+  </div>
+</section>
+<style>
+#slide-14 {
+  justify-content: center;
+  text-align: left;
+  background:
+    radial-gradient(ellipse 90% 90% at 78% 50%, rgba(255,106,0,0.20), transparent 55%),
+    radial-gradient(ellipse 70% 60% at 10% 90%, rgba(255,106,0,0.05), transparent 60%),
+    var(--bg);
+  overflow: hidden;
+}
+
+#slide-14 .s14-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--rule-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule-2) 1px, transparent 1px);
+  background-size: 140px 140px;
+  opacity: 0.4;
+  mask-image: radial-gradient(ellipse at 30% 50%, black 15%, transparent 65%);
+  -webkit-mask-image: radial-gradient(ellipse at 30% 50%, black 15%, transparent 65%);
+}
+
+#slide-14 .s14-totem {
+  position: absolute;
+  right: -6%;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 118%;
+  width: auto;
+  max-width: 62%;
+  object-fit: contain;
+  opacity: 0.95;
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(0 0 80px rgba(255,106,0,0.18));
+}
+
+#slide-14 .s14-totem-fade {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 18%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(13,13,18,0.65));
+}
+
+#slide-14 .s14-content {
+  position: relative;
+  z-index: 3;
+  max-width: 940px;
+}
+
+#slide-14 .s14-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--forge);
+  margin-bottom: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+#slide-14 .s14-eyebrow::before {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: var(--forge);
+}
+
+#slide-14 .s14-title {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 800;
+  font-size: clamp(110px, 13.5vw, 220px);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+  margin-bottom: 48px;
+}
+
+#slide-14 .s14-title .em-display {
+  color: var(--forge);
+}
+
+#slide-14 .s14-tagline {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 600;
+  font-size: clamp(26px, 2.8vw, 44px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  max-width: 720px;
+  padding: 26px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 48px;
+}
+
+#slide-14 .s14-tagline .e { color: var(--forge); font-weight: 700; }
+
+#slide-14 .s14-foot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 32px;
+  max-width: 720px;
+}
+
+#slide-14 .s14-lockup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+#slide-14 .s14-lockup img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+#slide-14 .s14-lockup img.s14-wm { width: auto; height: 27px; }
+
+#slide-14 .s14-lockup span {
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+#slide-14 .s14-contact {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--forge);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+#slide-14 .s14-contact .sep {
+  color: var(--ink-faint);
+  font-weight: 300;
+}
+
+#slide-14 .s14-contact .muted { color: var(--ink-mute); }
+
+@media (max-width: 1200px) {
+  #slide-14 .s14-totem { opacity: 0.5; right: -16%; }
+}
+</style>
+<section class="slide s14" id="slide-14">
+  <div class="s14-bg-grid"></div>
+  <img class="s14-totem" src="assets/art/hero-1.png" alt="Gulag obsidian totem">
+  <div class="s14-totem-fade"></div>
+
+  <div class="slide-head">
+    <div class="brand-stamp">GULAG</div>
+    <span>Close</span>
+  </div>
+
+  <div class="s14-content">
+    <div class="s14-eyebrow">Close</div>
+    <h1 class="s14-title">Thank<br>you<span class="em-display">.</span></h1>
+
+    <div class="s14-tagline">Trade. Wager. Or <span class="e">walk the Gulag.</span></div>
+
+    <div class="s14-foot-row">
+      <div class="s14-lockup">
+        <img src="assets/logos/gulag-mark.png" alt="Gulag cube-skull mark">
+        <img class="s14-wm" src="assets/logos/gulag-wordmark.png" alt="GULAG">
+      </div>
+      <div class="s14-contact">
+        <span>gulag.gg</span>
+        <span class="sep">·</span>
+        <span class="muted">hello@gulag.gg</span>
+        <span class="sep">·</span>
+        <span>@gulag</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>14 / 14</span>
+    <span>Close</span>
+  </div>
+</section>
+<script>
+const slides = document.querySelectorAll('.slide');
+const nav = document.getElementById('nav');
+const progress = document.getElementById('progress');
+
+slides.forEach((slide, i) => {
+  const dot = document.createElement('button');
+  dot.className = 'nav-dot';
+  dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+  dot.addEventListener('click', () => {
+    slide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  nav.appendChild(dot);
+});
+
+const dots = document.querySelectorAll('.nav-dot');
+
+const updateState = () => {
+  const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+  const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const pct = (scrollTop / scrollHeight) * 100;
+  progress.style.width = pct + '%';
+
+  let activeIdx = 0;
+  slides.forEach((slide, i) => {
+    const rect = slide.getBoundingClientRect();
+    if (rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
+      activeIdx = i;
+    }
+  });
+  dots.forEach((dot, i) => {
+    dot.classList.toggle('active', i === activeIdx);
+  });
+};
+
+document.addEventListener('scroll', updateState, { passive: true });
+updateState();
+
+let currentSlide = 0;
+document.addEventListener('keydown', (e) => {
+  // bail out if the user is editing text — let space, arrows, etc go to the editor
+  if (e.target.isContentEditable || (document.activeElement && document.activeElement.isContentEditable)) return;
+
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+    e.preventDefault();
+    currentSlide = Math.min(currentSlide + 1, slides.length - 1);
+    slides[currentSlide].scrollIntoView({ behavior: 'smooth' });
+  } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
+    e.preventDefault();
+    currentSlide = Math.max(currentSlide - 1, 0);
+    slides[currentSlide].scrollIntoView({ behavior: 'smooth' });
+  } else if (e.key === 'Home') {
+    e.preventDefault();
+    currentSlide = 0;
+    slides[0].scrollIntoView({ behavior: 'smooth' });
+  } else if (e.key === 'End') {
+    e.preventDefault();
+    currentSlide = slides.length - 1;
+    slides[currentSlide].scrollIntoView({ behavior: 'smooth' });
+  }
+});
+
+slides.forEach((slide, i) => {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && entry.intersectionRatio > 0.5) {
+        currentSlide = i;
+      }
+    });
+  }, { threshold: [0.5] });
+  observer.observe(slide);
+});
+</script>
+
+
+
+</body></html>
